@@ -1,0 +1,5 @@
+FROM neo4j:5.26-community
+
+# Community Edition is sufficient for local development. Production deployments
+# should pin a supported release and use managed secrets and encrypted transport.
+

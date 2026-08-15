@@ -1,0 +1,2 @@
+"""Deterministic executive-agent roles."""
+

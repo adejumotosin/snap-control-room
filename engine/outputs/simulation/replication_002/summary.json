@@ -1,0 +1,85 @@
+{
+  "groups": {
+    "employment": {
+      "employed": {
+        "adoption_rate": 0.986486,
+        "count": 74,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.554054,
+        "mean_fatigue": 0.802703,
+        "mean_trust": 0.544041
+      },
+      "self_employed": {
+        "adoption_rate": 1.0,
+        "count": 51,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.313725,
+        "mean_fatigue": 0.795137,
+        "mean_trust": 0.54151
+      },
+      "student": {
+        "adoption_rate": 1.0,
+        "count": 31,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.032258,
+        "mean_fatigue": 0.749419,
+        "mean_trust": 0.555113
+      },
+      "unemployed": {
+        "adoption_rate": 1.0,
+        "count": 84,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.738095,
+        "mean_fatigue": 0.877286,
+        "mean_trust": 0.538217
+      }
+    },
+    "income_group": {
+      "low": {
+        "adoption_rate": 1.0,
+        "count": 143,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.426573,
+        "mean_fatigue": 0.819692,
+        "mean_trust": 0.552248
+      },
+      "middle": {
+        "adoption_rate": 0.989691,
+        "count": 97,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.608247,
+        "mean_fatigue": 0.821237,
+        "mean_trust": 0.529106
+      }
+    },
+    "location": {
+      "Rural": {
+        "adoption_rate": 1.0,
+        "count": 100,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.33,
+        "mean_fatigue": 0.80808,
+        "mean_trust": 0.543768
+      },
+      "Urban": {
+        "adoption_rate": 0.992857,
+        "count": 140,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.621429,
+        "mean_fatigue": 0.829057,
+        "mean_trust": 0.542271
+      }
+    }
+  },
+  "maximum_group_outcome_gap": 0.013514,
+  "minimum_group_size": 5,
+  "overall": {
+    "adoption_rate": 0.995833,
+    "count": 240,
+    "informed_rate": 1.0,
+    "mean_exposures": 7.5,
+    "mean_fatigue": 0.820317,
+    "mean_trust": 0.542895
+  },
+  "replication": 2
+}

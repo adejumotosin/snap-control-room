@@ -1,0 +1,91 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from tools.utils import clamp, sigmoid
+
+
+@dataclass(slots=True)
+class SimulationAgent:
+    agent_id: str
+    age_group: str
+    location: str
+    income_group: str
+    employment: str
+    moral_profile: dict[str, float]
+    concerns: dict[str, float]
+    trust: float
+    exposures: int = 0
+    fatigue: float = 0.0
+    adopted: bool = False
+    informed: bool = False
+    history: list[dict[str, Any]] = field(default_factory=list)
+
+    @classmethod
+    def from_record(cls, record: dict[str, Any]) -> "SimulationAgent":
+        return cls(
+            agent_id=str(record["agent_id"]),
+            age_group=str(record["age_group"]),
+            location=str(record["location"]),
+            income_group=str(record["income_group"]),
+            employment=str(record["employment"]),
+            moral_profile={k: float(v) for k, v in record.get("moral_profile", {}).items()},
+            concerns={k: float(v) for k, v in record.get("concerns", {}).items()},
+            trust=float(record.get("trust", 0.5)),
+        )
+
+    def _weighted_alignment(self, weights: dict[str, float], traits: dict[str, float]) -> float:
+        total = sum(max(0.0, float(value)) for value in weights.values())
+        if total <= 0:
+            return 0.5
+        return sum(max(0.0, float(weight)) * traits.get(key, 0.5) for key, weight in weights.items()) / total
+
+    def respond(self, intervention: dict[str, Any], random_value: float, step: int) -> dict[str, Any]:
+        self.exposures += 1
+        clarity = clamp(float(intervention.get("clarity", 0.5)))
+        dosage = clamp(float(intervention.get("dosage", 0.5)))
+        value_alignment = self._weighted_alignment(intervention.get("value_weights", {}), self.moral_profile)
+        relevance = self._weighted_alignment(intervention.get("concern_weights", {}), self.concerns)
+
+        repeated_exposure_penalty = max(0, self.exposures - 3) * 0.08
+        self.fatigue = clamp(self.fatigue + max(0.0, dosage - 0.35) * 0.12 + repeated_exposure_penalty)
+        score = (
+            -2.0
+            + 1.1 * self.trust
+            + 1.2 * value_alignment
+            + 1.0 * relevance
+            + 0.9 * clarity
+            - 1.3 * self.fatigue
+        )
+        probability = sigmoid(score)
+        decision = random_value < probability
+        self.informed = self.informed or clarity >= 0.65
+        self.adopted = self.adopted or (decision and self.informed)
+        trust_delta = 0.025 * (value_alignment - 0.5) + 0.025 * (clarity - 0.5) - 0.04 * self.fatigue
+        self.trust = clamp(self.trust + trust_delta)
+        event = {
+            "step": step,
+            "probability": round(probability, 6),
+            "decision": decision,
+            "informed": self.informed,
+            "trust": round(self.trust, 6),
+            "fatigue": round(self.fatigue, 6),
+        }
+        self.history.append(event)
+        return event
+
+    def snapshot(self) -> dict[str, Any]:
+        return {
+            "agent_id": self.agent_id,
+            "age_group": self.age_group,
+            "location": self.location,
+            "income_group": self.income_group,
+            "employment": self.employment,
+            "trust": round(self.trust, 6),
+            "exposures": self.exposures,
+            "fatigue": round(self.fatigue, 6),
+            "adopted": self.adopted,
+            "informed": self.informed,
+        }
+

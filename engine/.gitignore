@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+# The synthetic demonstration snapshot under outputs/ is intentionally versioned.
+# Put local ad hoc runs under outputs/runtime/ when they should remain untracked.
+outputs/runtime/
+volumes/
+dist/
+build/
+*.egg-info/

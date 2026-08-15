@@ -1,0 +1,35 @@
+schema_version: 1.0.0
+description: Synthetic population agent contract
+required:
+  - agent_id
+  - synthetic
+  - age_group
+  - location
+  - income_group
+  - employment
+  - moral_profile
+  - profile_provenance
+fields:
+  agent_id: {type: string, identifying: false}
+  synthetic: {type: boolean, const: true}
+  age_group: {type: categorical}
+  location: {type: categorical, precision: aggregate_only}
+  income_group: {type: categorical}
+  employment: {type: categorical}
+  moral_profile:
+    type: mapping
+    range: [0.0, 1.0]
+    dimensions: [care, fairness, loyalty, authority, sanctity, liberty]
+  concerns: {type: mapping, range: [0.0, 1.0]}
+  trust: {type: number, range: [0.0, 1.0]}
+  profile_provenance:
+    type: string
+    allowed: [synthetic_demo_not_individual_inference, consented_survey]
+prohibited_fields:
+  - full_name
+  - email
+  - phone
+  - precise_address
+  - national_identifier
+  - device_identifier
+

@@ -1,0 +1,26 @@
+[
+  {
+    "document_id": "doc-001",
+    "id": "chunk_d8a19f10435774cc",
+    "score": 0.297409,
+    "source": "synthetic_demo",
+    "text": "Residents want clear information about training eligibility, transport support, and whether the programme leads to real employment.",
+    "title": "Community listening note"
+  },
+  {
+    "document_id": "doc-003",
+    "id": "chunk_f06465cd2c5a3369",
+    "score": 0.209946,
+    "source": "synthetic_demo",
+    "text": "Business owners are willing to offer placements when onboarding is simple and responsibilities are clearly defined.",
+    "title": "Small business roundtable"
+  },
+  {
+    "document_id": "doc-004",
+    "id": "chunk_f8c0b495eb78ff60",
+    "score": 0.108306,
+    "source": "synthetic_demo",
+    "text": "People with disabilities requested accessible registration, multiple application channels, and practical support during training.",
+    "title": "Accessibility review"
+  }
+]

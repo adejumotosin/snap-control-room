@@ -1,0 +1,19 @@
+population: 240
+marginals:
+  age_group:
+    18-24: 0.25
+    25-34: 0.35
+    35-49: 0.25
+    50+: 0.15
+  location:
+    Urban: 0.62
+    Rural: 0.38
+  income_group:
+    low: 0.58
+    middle: 0.42
+  employment:
+    student: 0.12
+    unemployed: 0.31
+    employed: 0.34
+    self_employed: 0.23
+

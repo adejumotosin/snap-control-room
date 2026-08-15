@@ -1,0 +1,33 @@
+schema_version: 1.0.0
+required:
+  - audit_id
+  - timestamp_utc
+  - event_type
+  - owner
+  - approval_status
+  - inputs
+  - outputs
+allowed_approval_statuses:
+  - not_requested
+  - pending
+  - approved
+  - rejected
+fields:
+  audit_id: {type: string}
+  timestamp_utc: {type: datetime}
+  event_type: {type: string}
+  owner: {type: string}
+  approval_status: {type: categorical}
+  inputs:
+    type: list
+    item_fields: [path, sha256, exists]
+  outputs:
+    type: list
+    item_fields: [path, sha256, exists]
+  runtime: {type: mapping}
+  metadata: {type: mapping}
+retention:
+  append_only: true
+  recommended_minimum_days: 365
+  production_storage: access_controlled_immutable_store
+

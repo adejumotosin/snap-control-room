@@ -1,0 +1,92 @@
+{
+  "evidence_context": [
+    {
+      "document_id": "doc-001",
+      "score": 0.297409,
+      "source": "synthetic_demo",
+      "text": "Residents want clear information about training eligibility, transport support, and whether the programme leads to real employment.",
+      "title": "Community listening note"
+    },
+    {
+      "document_id": "doc-003",
+      "score": 0.209946,
+      "source": "synthetic_demo",
+      "text": "Business owners are willing to offer placements when onboarding is simple and responsibilities are clearly defined.",
+      "title": "Small business roundtable"
+    },
+    {
+      "document_id": "doc-004",
+      "score": 0.108306,
+      "source": "synthetic_demo",
+      "text": "People with disabilities requested accessible registration, multiple application channels, and practical support during training.",
+      "title": "Accessibility review"
+    }
+  ],
+  "evidence_items": 3,
+  "human_approval_required": true,
+  "proposal": {
+    "guardrails": [
+      "no individual targeting",
+      "no deceptive claims",
+      "provide opt-out and accessible alternatives",
+      "human approval before deployment"
+    ],
+    "hypothesis": "Clear, relevant, voluntary information delivered through trusted channels will improve informed participation without excessive exposure.",
+    "intervention": {
+      "clarity": 0.85,
+      "concern_weights": {
+        "access": 0.25,
+        "affordability": 0.2,
+        "employment": 0.55
+      },
+      "dosage": 0.45,
+      "name": "Transparent community information campaign",
+      "reach": 0.62,
+      "topic": "employment",
+      "value_weights": {
+        "authority": 0.05,
+        "care": 0.3,
+        "fairness": 0.35,
+        "liberty": 0.15,
+        "loyalty": 0.1,
+        "sanctity": 0.05
+      }
+    },
+    "objective": "Increase informed and voluntary enrolment in a skills-to-employment programme",
+    "review_recommendations": [
+      "Use community review as evidence, not demographic stereotypes.",
+      "Validate translations with native speakers and accessibility reviewers."
+    ],
+    "status": "simulation_candidate",
+    "success_metrics": [
+      "informed_adoption_rate",
+      "trust_change",
+      "saturation_score",
+      "maximum_group_outcome_gap"
+    ]
+  },
+  "reviews": [
+    {
+      "decision": "proceed_to_simulation",
+      "recommendations": [],
+      "reviewer": "risk",
+      "risks": []
+    },
+    {
+      "community_norms": [
+        "publish eligibility rules",
+        "include accessible application channels",
+        "avoid promises of guaranteed employment"
+      ],
+      "decision": "proceed_with_local_validation",
+      "language_style": "plain and respectful",
+      "recommendations": [
+        "Validate translations with native speakers and accessibility reviewers.",
+        "Use community review as evidence, not demographic stereotypes."
+      ],
+      "region": "Synthetic demonstration region",
+      "reviewer": "cultural"
+    }
+  ],
+  "simulation_authorised": true
+}

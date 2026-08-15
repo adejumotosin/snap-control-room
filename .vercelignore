@@ -1,0 +1,9 @@
+.git/
+.github/
+.venv/
+engine/.venv/
+**/__pycache__/
+**/*.pyc
+SNAP-Control-Room-v0.2.0.zip
+SNAP-project-v0.1.0.zip
+snap-project/

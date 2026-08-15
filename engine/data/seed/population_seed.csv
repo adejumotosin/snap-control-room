@@ -1,0 +1,14 @@
+age_group,location,income_group,employment,weight
+18-24,Urban,low,student,12
+18-24,Urban,low,unemployed,18
+18-24,Rural,low,unemployed,15
+25-34,Urban,low,unemployed,17
+25-34,Urban,middle,employed,22
+25-34,Rural,low,self_employed,13
+35-49,Urban,middle,employed,18
+35-49,Rural,low,self_employed,12
+35-49,Rural,middle,employed,9
+50+,Urban,middle,employed,8
+50+,Rural,low,self_employed,10
+50+,Rural,middle,unemployed,6
+

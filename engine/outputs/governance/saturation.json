@@ -1,0 +1,12 @@
+{
+  "agents": 240,
+  "components": {
+    "frequency_pressure": 1.0,
+    "mean_exposures": 7.3875,
+    "mean_fatigue": 0.816,
+    "message_concentration": 1.0
+  },
+  "level": "high",
+  "recommended_action": "Pause exposure and require a human review before resuming.",
+  "score": 94.48
+}

@@ -1,0 +1,57 @@
+{
+  "agents_enriched": 240,
+  "governance_gate": {
+    "maximum_group_outcome_gap": 0.013514,
+    "real_deployment_authorised": false,
+    "status": "blocked_pending_revision",
+    "thresholds_passed": false
+  },
+  "outputs": {
+    "agents": "/workspace/scratch/777db48488b2/snap-project/outputs/twin/agents.jsonl",
+    "audit": "/workspace/scratch/777db48488b2/snap-project/outputs/governance/audit.jsonl",
+    "evidence_index": "/workspace/scratch/777db48488b2/snap-project/outputs/radar/evidence_index.jsonl",
+    "personas": "/workspace/scratch/777db48488b2/snap-project/outputs/deploy/personas.json",
+    "saturation": "/workspace/scratch/777db48488b2/snap-project/outputs/governance/saturation.json",
+    "simulation": "/workspace/scratch/777db48488b2/snap-project/outputs/simulation/aggregate_summary.json",
+    "strategy": "/workspace/scratch/777db48488b2/snap-project/outputs/architect/strategy.json"
+  },
+  "personas_created": 5,
+  "radar": {
+    "chunks_stored": 4,
+    "documents_received": 4,
+    "embedding_backend": "hashing",
+    "embedding_dimension": 128,
+    "graph_chunks_stored": 0,
+    "storage_backend": "local"
+  },
+  "saturation": {
+    "agents": 240,
+    "components": {
+      "frequency_pressure": 1.0,
+      "mean_exposures": 7.3875,
+      "mean_fatigue": 0.816,
+      "message_concentration": 1.0
+    },
+    "level": "high",
+    "recommended_action": "Pause exposure and require a human review before resuming.",
+    "score": 94.48
+  },
+  "simulation": {
+    "agents": 240,
+    "maximum_group_outcome_gap": 0.013514,
+    "mean_adoption_rate": 0.996666,
+    "mean_final_trust": 0.545355,
+    "replications": 5,
+    "steps": 12
+  },
+  "simulation_authorised": true,
+  "status": "completed",
+  "twin": {
+    "converged": true,
+    "iterations": 244,
+    "maximum_marginal_error": 9.667613931618746e-09,
+    "population_size": 240,
+    "seed_cells": 12,
+    "tolerance": 1e-08
+  }
+}

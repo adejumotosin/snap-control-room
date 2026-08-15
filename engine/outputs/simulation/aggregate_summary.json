@@ -1,0 +1,438 @@
+{
+  "agents": 240,
+  "max_adoption_rate": 1.0,
+  "maximum_group_outcome_gap": 0.013514,
+  "mean_adoption_rate": 0.996666,
+  "mean_final_trust": 0.545355,
+  "min_adoption_rate": 0.995833,
+  "replication_summaries": [
+    {
+      "groups": {
+        "employment": {
+          "employed": {
+            "adoption_rate": 1.0,
+            "count": 74,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.445946,
+            "mean_fatigue": 0.822054,
+            "mean_trust": 0.549221
+          },
+          "self_employed": {
+            "adoption_rate": 1.0,
+            "count": 51,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.431373,
+            "mean_fatigue": 0.840235,
+            "mean_trust": 0.539258
+          },
+          "student": {
+            "adoption_rate": 1.0,
+            "count": 31,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.064516,
+            "mean_fatigue": 0.751613,
+            "mean_trust": 0.556179
+          },
+          "unemployed": {
+            "adoption_rate": 1.0,
+            "count": 84,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.428571,
+            "mean_fatigue": 0.819714,
+            "mean_trust": 0.544735
+          }
+        },
+        "income_group": {
+          "low": {
+            "adoption_rate": 1.0,
+            "count": 143,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.314685,
+            "mean_fatigue": 0.810517,
+            "mean_trust": 0.555759
+          },
+          "middle": {
+            "adoption_rate": 1.0,
+            "count": 97,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.494845,
+            "mean_fatigue": 0.824082,
+            "mean_trust": 0.532684
+          }
+        },
+        "location": {
+          "Rural": {
+            "adoption_rate": 1.0,
+            "count": 100,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.43,
+            "mean_fatigue": 0.82964,
+            "mean_trust": 0.540295
+          },
+          "Urban": {
+            "adoption_rate": 1.0,
+            "count": 140,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.357143,
+            "mean_fatigue": 0.806257,
+            "mean_trust": 0.550816
+          }
+        }
+      },
+      "maximum_group_outcome_gap": 0.0,
+      "minimum_group_size": 5,
+      "overall": {
+        "adoption_rate": 1.0,
+        "count": 240,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.3875,
+        "mean_fatigue": 0.816,
+        "mean_trust": 0.546432
+      },
+      "replication": 1
+    },
+    {
+      "groups": {
+        "employment": {
+          "employed": {
+            "adoption_rate": 0.986486,
+            "count": 74,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.554054,
+            "mean_fatigue": 0.802703,
+            "mean_trust": 0.544041
+          },
+          "self_employed": {
+            "adoption_rate": 1.0,
+            "count": 51,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.313725,
+            "mean_fatigue": 0.795137,
+            "mean_trust": 0.54151
+          },
+          "student": {
+            "adoption_rate": 1.0,
+            "count": 31,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.032258,
+            "mean_fatigue": 0.749419,
+            "mean_trust": 0.555113
+          },
+          "unemployed": {
+            "adoption_rate": 1.0,
+            "count": 84,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.738095,
+            "mean_fatigue": 0.877286,
+            "mean_trust": 0.538217
+          }
+        },
+        "income_group": {
+          "low": {
+            "adoption_rate": 1.0,
+            "count": 143,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.426573,
+            "mean_fatigue": 0.819692,
+            "mean_trust": 0.552248
+          },
+          "middle": {
+            "adoption_rate": 0.989691,
+            "count": 97,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.608247,
+            "mean_fatigue": 0.821237,
+            "mean_trust": 0.529106
+          }
+        },
+        "location": {
+          "Rural": {
+            "adoption_rate": 1.0,
+            "count": 100,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.33,
+            "mean_fatigue": 0.80808,
+            "mean_trust": 0.543768
+          },
+          "Urban": {
+            "adoption_rate": 0.992857,
+            "count": 140,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.621429,
+            "mean_fatigue": 0.829057,
+            "mean_trust": 0.542271
+          }
+        }
+      },
+      "maximum_group_outcome_gap": 0.013514,
+      "minimum_group_size": 5,
+      "overall": {
+        "adoption_rate": 0.995833,
+        "count": 240,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.5,
+        "mean_fatigue": 0.820317,
+        "mean_trust": 0.542895
+      },
+      "replication": 2
+    },
+    {
+      "groups": {
+        "employment": {
+          "employed": {
+            "adoption_rate": 0.986486,
+            "count": 74,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.689189,
+            "mean_fatigue": 0.827243,
+            "mean_trust": 0.541804
+          },
+          "self_employed": {
+            "adoption_rate": 1.0,
+            "count": 51,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.117647,
+            "mean_fatigue": 0.752392,
+            "mean_trust": 0.545592
+          },
+          "student": {
+            "adoption_rate": 1.0,
+            "count": 31,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.580645,
+            "mean_fatigue": 0.814581,
+            "mean_trust": 0.541101
+          },
+          "unemployed": {
+            "adoption_rate": 1.0,
+            "count": 84,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.511905,
+            "mean_fatigue": 0.814286,
+            "mean_trust": 0.542647
+          }
+        },
+        "income_group": {
+          "low": {
+            "adoption_rate": 1.0,
+            "count": 143,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.41958,
+            "mean_fatigue": 0.802881,
+            "mean_trust": 0.552018
+          },
+          "middle": {
+            "adoption_rate": 0.989691,
+            "count": 97,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.597938,
+            "mean_fatigue": 0.808536,
+            "mean_trust": 0.529243
+          }
+        },
+        "location": {
+          "Rural": {
+            "adoption_rate": 1.0,
+            "count": 100,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.35,
+            "mean_fatigue": 0.77972,
+            "mean_trust": 0.541074
+          },
+          "Urban": {
+            "adoption_rate": 0.992857,
+            "count": 140,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.592857,
+            "mean_fatigue": 0.823343,
+            "mean_trust": 0.544056
+          }
+        }
+      },
+      "maximum_group_outcome_gap": 0.013514,
+      "minimum_group_size": 5,
+      "overall": {
+        "adoption_rate": 0.995833,
+        "count": 240,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.491667,
+        "mean_fatigue": 0.805167,
+        "mean_trust": 0.542813
+      },
+      "replication": 3
+    },
+    {
+      "groups": {
+        "employment": {
+          "employed": {
+            "adoption_rate": 0.986486,
+            "count": 74,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.527027,
+            "mean_fatigue": 0.819514,
+            "mean_trust": 0.545162
+          },
+          "self_employed": {
+            "adoption_rate": 1.0,
+            "count": 51,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.156863,
+            "mean_fatigue": 0.794588,
+            "mean_trust": 0.548041
+          },
+          "student": {
+            "adoption_rate": 1.0,
+            "count": 31,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.645161,
+            "mean_fatigue": 0.762452,
+            "mean_trust": 0.536882
+          },
+          "unemployed": {
+            "adoption_rate": 1.0,
+            "count": 84,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.142857,
+            "mean_fatigue": 0.78,
+            "mean_trust": 0.55362
+          }
+        },
+        "income_group": {
+          "low": {
+            "adoption_rate": 1.0,
+            "count": 143,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.195804,
+            "mean_fatigue": 0.768559,
+            "mean_trust": 0.558471
+          },
+          "middle": {
+            "adoption_rate": 0.989691,
+            "count": 97,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.525773,
+            "mean_fatigue": 0.829072,
+            "mean_trust": 0.531734
+          }
+        },
+        "location": {
+          "Rural": {
+            "adoption_rate": 1.0,
+            "count": 100,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.14,
+            "mean_fatigue": 0.7874,
+            "mean_trust": 0.54946
+          },
+          "Urban": {
+            "adoption_rate": 0.992857,
+            "count": 140,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.464286,
+            "mean_fatigue": 0.797029,
+            "mean_trust": 0.546383
+          }
+        }
+      },
+      "maximum_group_outcome_gap": 0.013514,
+      "minimum_group_size": 5,
+      "overall": {
+        "adoption_rate": 0.995833,
+        "count": 240,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.329167,
+        "mean_fatigue": 0.793017,
+        "mean_trust": 0.547665
+      },
+      "replication": 4
+    },
+    {
+      "groups": {
+        "employment": {
+          "employed": {
+            "adoption_rate": 0.986486,
+            "count": 74,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.297297,
+            "mean_fatigue": 0.770432,
+            "mean_trust": 0.552977
+          },
+          "self_employed": {
+            "adoption_rate": 1.0,
+            "count": 51,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.137255,
+            "mean_fatigue": 0.741647,
+            "mean_trust": 0.545825
+          },
+          "student": {
+            "adoption_rate": 1.0,
+            "count": 31,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.645161,
+            "mean_fatigue": 0.851097,
+            "mean_trust": 0.539572
+          },
+          "unemployed": {
+            "adoption_rate": 1.0,
+            "count": 84,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.440476,
+            "mean_fatigue": 0.839619,
+            "mean_trust": 0.545106
+          }
+        },
+        "income_group": {
+          "low": {
+            "adoption_rate": 1.0,
+            "count": 143,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.412587,
+            "mean_fatigue": 0.810657,
+            "mean_trust": 0.552447
+          },
+          "middle": {
+            "adoption_rate": 0.989691,
+            "count": 97,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.278351,
+            "mean_fatigue": 0.781691,
+            "mean_trust": 0.538898
+          }
+        },
+        "location": {
+          "Rural": {
+            "adoption_rate": 1.0,
+            "count": 100,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.23,
+            "mean_fatigue": 0.78812,
+            "mean_trust": 0.545667
+          },
+          "Urban": {
+            "adoption_rate": 0.992857,
+            "count": 140,
+            "informed_rate": 1.0,
+            "mean_exposures": 7.45,
+            "mean_fatigue": 0.806686,
+            "mean_trust": 0.547902
+          }
+        }
+      },
+      "maximum_group_outcome_gap": 0.013514,
+      "minimum_group_size": 5,
+      "overall": {
+        "adoption_rate": 0.995833,
+        "count": 240,
+        "informed_rate": 1.0,
+        "mean_exposures": 7.358333,
+        "mean_fatigue": 0.79895,
+        "mean_trust": 0.546971
+      },
+      "replication": 5
+    }
+  ],
+  "replications": 5,
+  "scenario": "Transparent community information campaign",
+  "steps": 12
+}

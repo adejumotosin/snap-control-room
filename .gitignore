@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+coverage/
+
+# Local configuration
+.env
+.env.local
+.env.*.local
+.vercel/
+
+# Python development files
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Workspace delivery bundles and the earlier standalone copy
+SNAP-Control-Room-v0.2.0.zip
+SNAP-project-v0.1.0.zip
+snap-project/
+
+# Editors and operating systems
+.DS_Store
+.vscode/
+*.log

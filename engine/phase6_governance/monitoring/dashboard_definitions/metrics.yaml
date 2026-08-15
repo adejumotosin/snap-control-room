@@ -1,0 +1,28 @@
+dashboard: SNAP governance overview
+refresh: per_simulation_run
+metrics:
+  - id: informed_adoption_rate
+    source: simulation.summary.overall.adoption_rate
+    direction: contextual
+    description: Share of agents whose simulated adoption followed adequate clarity.
+  - id: mean_final_trust
+    source: simulation.aggregate_summary.mean_final_trust
+    direction: contextual
+    description: Mean simulated trust after the final step.
+  - id: saturation_score
+    source: governance.saturation.score
+    direction: lower_is_safer
+    thresholds: {warning: 40, critical: 70}
+  - id: maximum_group_outcome_gap
+    source: simulation.summary.maximum_group_outcome_gap
+    direction: lower_is_safer
+    thresholds: {warning: 0.15, critical: 0.25}
+  - id: minimum_reported_cohort
+    source: deploy.personas.minimum_cohort_size
+    direction: higher_is_safer
+    thresholds: {critical_below: 10}
+  - id: ipf_maximum_marginal_error
+    source: twin.manifest.maximum_marginal_error
+    direction: lower_is_better
+    thresholds: {warning: 0.001, critical: 0.01}
+

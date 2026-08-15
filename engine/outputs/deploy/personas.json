@@ -1,0 +1,177 @@
+{
+  "cohort_fields": [
+    "location",
+    "employment"
+  ],
+  "individual_personas_created": false,
+  "minimum_cohort_size": 10,
+  "personas": [
+    {
+      "age_mix": {
+        "25-34": 27,
+        "35-49": 18,
+        "50+": 6
+      },
+      "average_concerns": {
+        "access": 0.55,
+        "affordability": 0.65,
+        "employment": 0.45
+      },
+      "average_value_profile": {
+        "authority": 0.5059,
+        "care": 0.5578,
+        "fairness": 0.5678,
+        "liberty": 0.4965,
+        "loyalty": 0.5493,
+        "sanctity": 0.5057
+      },
+      "cohort_size": 51,
+      "communication_principles": [
+        "Use plain, verifiable information.",
+        "State limitations and eligibility conditions.",
+        "Provide accessible channels and an opt-out."
+      ],
+      "name": "Rural / self_employed",
+      "permitted_use": "aggregate research and simulation only",
+      "persona_id": "persona_41ddec24f8534908",
+      "primary_information_need": "affordability",
+      "segment": {
+        "employment": "self_employed",
+        "location": "Rural"
+      }
+    },
+    {
+      "age_mix": {
+        "18-24": 20,
+        "50+": 23
+      },
+      "average_concerns": {
+        "access": 0.55,
+        "affordability": 0.4895,
+        "employment": 0.8
+      },
+      "average_value_profile": {
+        "authority": 0.5071,
+        "care": 0.4901,
+        "fairness": 0.5238,
+        "liberty": 0.5614,
+        "loyalty": 0.545,
+        "sanctity": 0.4708
+      },
+      "cohort_size": 43,
+      "communication_principles": [
+        "Use plain, verifiable information.",
+        "State limitations and eligibility conditions.",
+        "Provide accessible channels and an opt-out."
+      ],
+      "name": "Rural / unemployed",
+      "permitted_use": "aggregate research and simulation only",
+      "persona_id": "persona_b0125ce2973976ce",
+      "primary_information_need": "employment",
+      "segment": {
+        "employment": "unemployed",
+        "location": "Rural"
+      }
+    },
+    {
+      "age_mix": {
+        "25-34": 30,
+        "35-49": 26,
+        "50+": 12
+      },
+      "average_concerns": {
+        "access": 0.3,
+        "affordability": 0.35,
+        "employment": 0.45
+      },
+      "average_value_profile": {
+        "authority": 0.5059,
+        "care": 0.5068,
+        "fairness": 0.5164,
+        "liberty": 0.4858,
+        "loyalty": 0.5032,
+        "sanctity": 0.4972
+      },
+      "cohort_size": 68,
+      "communication_principles": [
+        "Use plain, verifiable information.",
+        "State limitations and eligibility conditions.",
+        "Provide accessible channels and an opt-out."
+      ],
+      "name": "Urban / employed",
+      "permitted_use": "aggregate research and simulation only",
+      "persona_id": "persona_0d1dbbdddb21995e",
+      "primary_information_need": "employment",
+      "segment": {
+        "employment": "employed",
+        "location": "Urban"
+      }
+    },
+    {
+      "age_mix": {
+        "18-24": 31
+      },
+      "average_concerns": {
+        "access": 0.3,
+        "affordability": 0.65,
+        "employment": 0.45
+      },
+      "average_value_profile": {
+        "authority": 0.51,
+        "care": 0.5743,
+        "fairness": 0.5907,
+        "liberty": 0.5266,
+        "loyalty": 0.4844,
+        "sanctity": 0.5147
+      },
+      "cohort_size": 31,
+      "communication_principles": [
+        "Use plain, verifiable information.",
+        "State limitations and eligibility conditions.",
+        "Provide accessible channels and an opt-out."
+      ],
+      "name": "Urban / student",
+      "permitted_use": "aggregate research and simulation only",
+      "persona_id": "persona_ef7fe97d3e3ecc7a",
+      "primary_information_need": "affordability",
+      "segment": {
+        "employment": "student",
+        "location": "Urban"
+      }
+    },
+    {
+      "age_mix": {
+        "18-24": 18,
+        "25-34": 23
+      },
+      "average_concerns": {
+        "access": 0.3,
+        "affordability": 0.65,
+        "employment": 0.8
+      },
+      "average_value_profile": {
+        "authority": 0.4815,
+        "care": 0.5799,
+        "fairness": 0.5715,
+        "liberty": 0.5494,
+        "loyalty": 0.5059,
+        "sanctity": 0.4969
+      },
+      "cohort_size": 41,
+      "communication_principles": [
+        "Use plain, verifiable information.",
+        "State limitations and eligibility conditions.",
+        "Provide accessible channels and an opt-out."
+      ],
+      "name": "Urban / unemployed",
+      "permitted_use": "aggregate research and simulation only",
+      "persona_id": "persona_6748d76733af183f",
+      "primary_information_need": "employment",
+      "segment": {
+        "employment": "unemployed",
+        "location": "Urban"
+      }
+    }
+  ],
+  "suppressed_agents": 6
+}

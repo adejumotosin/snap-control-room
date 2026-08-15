@@ -1,0 +1,26 @@
+objective: Increase informed and voluntary enrolment in a skills-to-employment programme
+context:
+  region: Synthetic demonstration region
+  language_style: plain and respectful
+  community_norms:
+    - publish eligibility rules
+    - include accessible application channels
+    - avoid promises of guaranteed employment
+intervention:
+  name: Transparent community information campaign
+  topic: employment
+  clarity: 0.85
+  reach: 0.62
+  dosage: 0.45
+  value_weights:
+    fairness: 0.35
+    care: 0.30
+    liberty: 0.15
+    loyalty: 0.10
+    authority: 0.05
+    sanctity: 0.05
+  concern_weights:
+    employment: 0.55
+    affordability: 0.20
+    access: 0.25
+

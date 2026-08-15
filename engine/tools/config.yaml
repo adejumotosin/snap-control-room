@@ -1,0 +1,38 @@
+project:
+  name: SNAP
+  environment: development
+  random_seed: 42
+
+privacy:
+  mask_pii: true
+  minimum_persona_cohort: 10
+  prohibited_fields:
+    - full_name
+    - email
+    - phone
+    - precise_address
+    - national_identifier
+
+embedding:
+  backend: hashing
+  dimension: 128
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+
+storage:
+  backend: local
+  output_directory: outputs
+  milvus_collection: snap_documents
+  neo4j_database: neo4j
+
+simulation:
+  steps: 12
+  replications: 5
+  minimum_group_size: 10
+  maximum_recommended_exposures: 4
+
+governance:
+  require_human_approval: true
+  block_individual_targeting: true
+  maximum_saturation_score: 70
+  maximum_group_outcome_gap: 0.25
+

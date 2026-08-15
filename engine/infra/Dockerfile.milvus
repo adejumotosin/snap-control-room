@@ -1,0 +1,5 @@
+FROM milvusdb/milvus:v2.5.27
+
+# The image is deliberately pinned. Upgrade only after running the ingestion
+# contract tests against a disposable volume.
+
