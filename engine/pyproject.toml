@@ -13,13 +13,13 @@ dependencies = ["PyYAML>=6.0,<7"]
 [project.optional-dependencies]
 api = ["fastapi>=0.116,<1", "uvicorn[standard]>=0.35,<1"]
 ml = ["sentence-transformers>=3.0", "numpy>=1.26"]
-databases = ["pymilvus>=2.5,<3", "neo4j>=5,<7"]
+databases = ["pymilvus>=2.5,<4", "neo4j>=5,<7"]
 simulation = ["mesa>=3,<5", "pandas>=2.2"]
 dev = ["pytest>=8", "ruff>=0.8", "httpx2>=2"]
 all = [
   "sentence-transformers>=3.0",
   "numpy>=1.26",
-  "pymilvus>=2.5,<3",
+  "pymilvus>=2.5,<4",
   "neo4j>=5,<7",
   "mesa>=3,<5",
   "pandas>=2.2",
