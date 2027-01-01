@@ -10,12 +10,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
+from phase4_simulation.scenario_preview import preview_scenario
 from snap import run_demo
+from tools.config import load_config
 from tools.utils import read_jsonl
-
 
 ENGINE_ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_ROOT = ENGINE_ROOT / "outputs"
+SCENARIO_PATH = ENGINE_ROOT / "data/scenarios/employment_program.yaml"
+VERSION = (ENGINE_ROOT.parent / "VERSION").read_text(encoding="utf-8").strip()
 
 
 def _origins() -> list[str]:
@@ -35,7 +38,7 @@ def _origins() -> list[str]:
 app = FastAPI(
     title="SNAP Engine API",
     description="Local API for a governed synthetic-population simulation workspace.",
-    version="0.2.0",
+    version=VERSION,
 )
 app.add_middleware(
     CORSMiddleware,
@@ -97,6 +100,8 @@ def health() -> dict[str, Any]:
         "engine_root": str(ENGINE_ROOT),
         "demo_outputs_ready": (OUTPUT_ROOT / "demo_summary.json").is_file(),
         "mode": "local",
+        "version": VERSION,
+        "preview_method": "engine_run",
     }
 
 
@@ -125,19 +130,21 @@ def twin_sample(limit: int = 12) -> dict[str, Any]:
 
 @app.post("/api/scenario/preview")
 def scenario_preview(payload: ScenarioPreviewRequest) -> dict[str, Any]:
-    exposure_pressure = min(1.0, payload.reach * 1.25 + payload.dosage * 0.65)
-    saturation = round(100 * (0.54 * exposure_pressure + 0.30 * payload.dosage + 0.16), 2)
-    adoption = round(min(99.9, 28 + payload.clarity * 45 + payload.reach * 31 - payload.dosage * 7), 2)
-    trust = round(min(100, 34 + payload.clarity * 31 - max(0, payload.dosage - 0.45) * 28), 2)
-    blocked = saturation >= 70
-    return {
-        "preview_only": True,
-        "adoption_rate": adoption,
-        "final_trust": trust,
-        "saturation_score": saturation,
-        "governance_status": "blocked_pending_revision" if blocked else "pending_human_approval",
-        "real_deployment_authorised": False,
-    }
+    """Run the real simulation engine (all configured replications) for these inputs."""
+    agents = OUTPUT_ROOT / "twin/agents.jsonl"
+    if not agents.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="Synthetic population not found. Run `python snap.py demo --clean` first.",
+        )
+    return preview_scenario(
+        agents,
+        SCENARIO_PATH,
+        reach=payload.reach,
+        clarity=payload.clarity,
+        dosage=payload.dosage,
+        config=load_config(),
+    )
 
 
 @app.post("/api/demo/run")

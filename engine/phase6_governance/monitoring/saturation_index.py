@@ -33,7 +33,7 @@ def calculate_saturation_index(
         concentration = 1.0
 
     score = round(100 * (0.45 * frequency_pressure + 0.30 * clamp(mean_fatigue) + 0.25 * clamp(concentration)), 2)
-    level = "low" if score < 40 else "moderate" if score < 70 else "high"
+    level = _level(score)
     return {
         "score": score,
         "level": level,
@@ -44,11 +44,63 @@ def calculate_saturation_index(
             "mean_fatigue": round(mean_fatigue, 4),
             "message_concentration": round(concentration, 4),
         },
-        "recommended_action": {
-            "low": "Continue monitoring.",
-            "moderate": "Reduce frequency or increase useful message variety.",
-            "high": "Pause exposure and require a human review before resuming.",
-        }[level],
+        "recommended_action": RECOMMENDED_ACTIONS[level],
+    }
+
+
+def _level(score: float) -> str:
+    return "low" if score < 40 else "moderate" if score < 70 else "high"
+
+
+RECOMMENDED_ACTIONS = {
+    "low": "Continue monitoring.",
+    "moderate": "Reduce frequency or increase useful message variety.",
+    "high": "Pause exposure and require a human review before resuming.",
+}
+
+
+def aggregate_saturation(
+    replication_results: list[dict[str, Any]],
+    *,
+    method: str = "mean",
+    threshold: float = 70,
+) -> dict[str, Any]:
+    """Combine per-replication saturation results into one gate input.
+
+    The gate previously looked at replication 1 only. This reports every
+    replication, the spread, and the aggregated score the gate uses.
+    """
+    if not replication_results:
+        raise ValueError("At least one replication result is required")
+    if method not in {"mean", "max"}:
+        raise ValueError("method must be 'mean' or 'max'")
+    scores = [float(result["score"]) for result in replication_results]
+    mean_score = round(sum(scores) / len(scores), 2)
+    score = mean_score if method == "mean" else max(scores)
+    component_keys = sorted(replication_results[0].get("components", {}))
+    components = {
+        key: round(
+            sum(float(result["components"][key]) for result in replication_results)
+            / len(replication_results),
+            4,
+        )
+        for key in component_keys
+    }
+    level = _level(score)
+    return {
+        "score": score,
+        "level": level,
+        "aggregation": method,
+        "threshold": threshold,
+        "replications": len(scores),
+        "replication_scores": scores,
+        "mean_score": mean_score,
+        "min_score": min(scores),
+        "max_score": max(scores),
+        "replications_at_or_above_threshold": sum(value >= threshold for value in scores),
+        "agents": replication_results[0].get("agents", 0),
+        "components": components,
+        "recommended_action": RECOMMENDED_ACTIONS[level],
     }
 
 

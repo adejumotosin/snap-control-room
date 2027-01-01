@@ -10,7 +10,6 @@ from typing import Any, Iterable
 
 from tools.utils import load_yaml, stable_id, write_json, write_jsonl
 
-
 RESERVED_COLUMNS = {"weight", "probability"}
 PROHIBITED_FIELDS = {
     "full_name",
@@ -22,12 +21,14 @@ PROHIBITED_FIELDS = {
 }
 
 
-def read_seed(path: str | Path) -> list[dict[str, Any]]:
+def read_seed(
+    path: str | Path, *, prohibited_fields: Iterable[str] = PROHIBITED_FIELDS
+) -> list[dict[str, Any]]:
     with Path(path).open("r", encoding="utf-8-sig", newline="") as handle:
         rows = [dict(row) for row in csv.DictReader(handle)]
     if not rows:
         raise ValueError("The seed table is empty")
-    forbidden = PROHIBITED_FIELDS.intersection(rows[0])
+    forbidden = set(prohibited_fields).intersection(rows[0])
     if forbidden:
         raise ValueError(f"Seed table contains prohibited identifying fields: {sorted(forbidden)}")
     for row in rows:
@@ -132,8 +133,9 @@ def generate_population(
     output_path: str | Path,
     *,
     random_seed: int = 42,
+    prohibited_fields: Iterable[str] = PROHIBITED_FIELDS,
 ) -> dict[str, Any]:
-    rows = read_seed(seed_path)
+    rows = read_seed(seed_path, prohibited_fields=prohibited_fields)
     config = load_yaml(marginals_path)
     population_size = int(config.get("population", 1000))
     marginals = config.get("marginals", {})
@@ -142,7 +144,13 @@ def generate_population(
     probabilities, diagnostics = fit_ipf(rows, marginals)
     population = sample_population(rows, probabilities, population_size, seed=random_seed)
     write_jsonl(population, output_path)
-    manifest = {"population_size": population_size, "seed_cells": len(rows), **diagnostics}
+    manifest = {
+        "population_size": population_size,
+        "seed_cells": len(rows),
+        "marginal_fields": sorted(marginals),
+        "random_seed": random_seed,
+        **diagnostics,
+    }
     write_json(manifest, Path(output_path).with_suffix(".manifest.json"))
     return manifest
 

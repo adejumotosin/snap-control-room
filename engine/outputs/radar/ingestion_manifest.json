@@ -1,8 +1,10 @@
 {
   "chunks_stored": 4,
   "documents_received": 4,
+  "documents_unique": 4,
   "embedding_backend": "hashing",
   "embedding_dimension": 128,
+  "embedding_model": null,
   "graph_chunks_stored": 0,
   "storage_backend": "local"
 }

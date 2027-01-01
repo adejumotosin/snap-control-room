@@ -18,7 +18,9 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(result["status"], "completed")
             self.assertEqual(result["agents_enriched"], 240)
             self.assertFalse(result["governance_gate"]["real_deployment_authorised"])
-            self.assertTrue(Path(result["outputs"]["audit"]).is_file())
+            self.assertTrue((output / result["outputs"]["audit"]).is_file())
+            self.assertFalse(Path(result["outputs"]["audit"]).is_absolute())
+            self.assertEqual(result["saturation"]["replications"], 5)
 
 
 if __name__ == "__main__":

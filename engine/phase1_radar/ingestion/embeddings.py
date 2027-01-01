@@ -6,7 +6,6 @@ import re
 from dataclasses import dataclass
 from typing import Protocol, Sequence
 
-
 TOKEN_RE = re.compile(r"[\w']+", re.UNICODE)
 
 
@@ -59,6 +58,20 @@ class SentenceTransformerEmbedder:
     def encode(self, texts: Sequence[str]) -> list[list[float]]:
         matrix = self._model.encode(list(texts), normalize_embeddings=True)
         return [[float(value) for value in row] for row in matrix]
+
+
+def make_embedder(
+    backend: str,
+    *,
+    dimension: int = 128,
+    model_name: str = "sentence-transformers/all-MiniLM-L6-v2",
+) -> Embedder:
+    """Build the embedder named in config or in an ingestion manifest."""
+    if backend == "hashing":
+        return HashingEmbedder(dimension=dimension)
+    if backend == "sentence-transformers":
+        return SentenceTransformerEmbedder(model_name)
+    raise ValueError(f"Unknown embedding backend: {backend}")
 
 
 def cosine_similarity(left: Sequence[float], right: Sequence[float]) -> float:

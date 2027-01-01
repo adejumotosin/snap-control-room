@@ -8,21 +8,52 @@ from typing import Any
 
 from phase4_simulation.analysis.summarize import summarize_agents
 from phase4_simulation.mesa_simulation.agents import SimulationAgent
+from phase6_governance.monitoring.saturation_index import calculate_saturation_index
 from tools.utils import load_yaml, read_jsonl, write_json, write_jsonl
 
+# Comprehension thresholds follow a Beta(4, 4) distribution rescaled to
+# [0.2, 1.0]: most agents need moderately clear material, a few understand
+# almost anything, and a few need very clear material. The informed share is
+# therefore an S-shaped function of clarity rather than a step.
+THRESHOLD_LOW = 0.2
+THRESHOLD_HIGH = 1.0
+THRESHOLD_SHAPE = 4.0
 
-def simulate_once(
+
+def _draw_threshold(rng: random.Random) -> float:
+    draw = rng.betavariate(THRESHOLD_SHAPE, THRESHOLD_SHAPE)
+    return THRESHOLD_LOW + (THRESHOLD_HIGH - THRESHOLD_LOW) * draw
+
+
+def _step_metrics(step: int, agents: list[SimulationAgent]) -> dict[str, Any]:
+    count = len(agents)
+    return {
+        "step": step,
+        "adoption_rate": round(sum(agent.adopted for agent in agents) / count, 6),
+        "informed_rate": round(sum(agent.informed for agent in agents) / count, 6),
+        "mean_trust": round(sum(agent.trust for agent in agents) / count, 6),
+        "mean_fatigue": round(sum(agent.fatigue for agent in agents) / count, 6),
+        "mean_exposures": round(sum(agent.exposures for agent in agents) / count, 6),
+    }
+
+
+def simulate_replication(
     records: list[dict[str, Any]],
     intervention: dict[str, Any],
     *,
     steps: int = 12,
     seed: int = 42,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+) -> dict[str, Any]:
+    """Run one seeded replication and return final states, events and a per-step timeline."""
     if steps <= 0:
         raise ValueError("steps must be positive")
     rng = random.Random(seed)
     agents = [SimulationAgent.from_record(record) for record in records]
+    for agent, record in zip(agents, records):
+        if "comprehension_threshold" not in record:
+            agent.comprehension_threshold = _draw_threshold(rng)
     events: list[dict[str, Any]] = []
+    timeline: list[dict[str, Any]] = []
     reach = max(0.0, min(1.0, float(intervention.get("reach", 0.5))))
     for step in range(1, steps + 1):
         indices = list(range(len(agents)))
@@ -33,7 +64,31 @@ def simulate_once(
                 continue
             event = agent.respond(intervention, rng.random(), step)
             events.append({"agent_id": agent.agent_id, **event})
-    return [agent.snapshot() for agent in agents], events
+        timeline.append(_step_metrics(step, agents))
+    return {"states": [agent.snapshot() for agent in agents], "events": events, "timeline": timeline}
+
+
+def simulate_once(
+    records: list[dict[str, Any]],
+    intervention: dict[str, Any],
+    *,
+    steps: int = 12,
+    seed: int = 42,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    result = simulate_replication(records, intervention, steps=steps, seed=seed)
+    return result["states"], result["events"]
+
+
+def _mean(values: list[float]) -> float:
+    return round(sum(values) / len(values), 6)
+
+
+def _aggregate_timelines(timelines: list[list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    keys = [key for key in timelines[0][0] if key != "step"]
+    return [
+        {"step": rows[0]["step"], **{key: _mean([row[key] for row in rows]) for key in keys}}
+        for rows in zip(*timelines)
+    ]
 
 
 def run_simulation(
@@ -44,6 +99,10 @@ def run_simulation(
     steps: int = 12,
     replications: int = 5,
     seed: int = 42,
+    minimum_group_size: int = 10,
+    recommended_exposures: int = 4,
+    intervention_override: dict[str, Any] | None = None,
+    write_outputs: bool = True,
 ) -> dict[str, Any]:
     if replications <= 0:
         raise ValueError("replications must be positive")
@@ -51,40 +110,49 @@ def run_simulation(
     if not records:
         raise ValueError("No agents were supplied")
     scenario = load_yaml(scenario_path)
-    intervention = scenario.get("intervention", {})
+    intervention = {**scenario.get("intervention", {}), **(intervention_override or {})}
     target_dir = Path(output_dir)
     summaries: list[dict[str, Any]] = []
+    timelines: list[list[dict[str, Any]]] = []
     for replication in range(replications):
-        states, events = simulate_once(
-            records,
-            intervention,
-            steps=steps,
-            seed=seed + replication,
-        )
-        replication_dir = target_dir / f"replication_{replication + 1:03d}"
-        write_jsonl(states, replication_dir / "agent_states.jsonl")
-        write_jsonl(events, replication_dir / "events.jsonl")
-        summary = summarize_agents(states, minimum_group_size=5)
+        result = simulate_replication(records, intervention, steps=steps, seed=seed + replication)
+        summary = summarize_agents(result["states"], minimum_group_size=minimum_group_size)
         summary["replication"] = replication + 1
-        write_json(summary, replication_dir / "summary.json")
+        summary["seed"] = seed + replication
+        summary["saturation"] = calculate_saturation_index(
+            result["states"], recommended_exposures=recommended_exposures
+        )
+        summary["timeline"] = result["timeline"]
+        if write_outputs:
+            replication_dir = target_dir / f"replication_{replication + 1:03d}"
+            write_jsonl(result["states"], replication_dir / "agent_states.jsonl")
+            write_jsonl(result["events"], replication_dir / "events.jsonl")
+            write_json(summary, replication_dir / "summary.json")
         summaries.append(summary)
+        timelines.append(result["timeline"])
 
     adoption_rates = [summary["overall"]["adoption_rate"] for summary in summaries]
     trust_means = [summary["overall"]["mean_trust"] for summary in summaries]
     group_gaps = [summary["maximum_group_outcome_gap"] for summary in summaries]
     aggregate = {
-        "scenario": scenario.get("intervention", {}).get("name", "unnamed"),
+        "scenario": intervention.get("name", "unnamed"),
+        "intervention": {key: intervention.get(key) for key in ("reach", "clarity", "dosage")},
         "agents": len(records),
         "steps": steps,
         "replications": replications,
-        "mean_adoption_rate": round(sum(adoption_rates) / len(adoption_rates), 6),
+        "seed": seed,
+        "minimum_group_size": minimum_group_size,
+        "mean_adoption_rate": _mean(adoption_rates),
         "min_adoption_rate": min(adoption_rates),
         "max_adoption_rate": max(adoption_rates),
-        "mean_final_trust": round(sum(trust_means) / len(trust_means), 6),
+        "mean_informed_rate": _mean([summary["overall"]["informed_rate"] for summary in summaries]),
+        "mean_final_trust": _mean(trust_means),
         "maximum_group_outcome_gap": max(group_gaps),
+        "timeline": _aggregate_timelines(timelines),
         "replication_summaries": summaries,
     }
-    write_json(aggregate, target_dir / "aggregate_summary.json")
+    if write_outputs:
+        write_json(aggregate, target_dir / "aggregate_summary.json")
     return aggregate
 
 
@@ -96,8 +164,18 @@ def main() -> None:
     parser.add_argument("--steps", type=int, default=12)
     parser.add_argument("--replications", type=int, default=5)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--minimum-group-size", type=int, default=10)
     args = parser.parse_args()
-    print(json.dumps(run_simulation(args.agents, args.scenario, args.output, steps=args.steps, replications=args.replications, seed=args.seed), indent=2))
+    result = run_simulation(
+        args.agents,
+        args.scenario,
+        args.output,
+        steps=args.steps,
+        replications=args.replications,
+        seed=args.seed,
+        minimum_group_size=args.minimum_group_size,
+    )
+    print(json.dumps({key: value for key, value in result.items() if key != "replication_summaries"}, indent=2))
 
 
 if __name__ == "__main__":
