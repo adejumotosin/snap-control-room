@@ -12,6 +12,7 @@ privacy:
     - phone
     - precise_address
     - national_identifier
+    - device_identifier
 
 embedding:
   backend: hashing
@@ -35,4 +36,6 @@ governance:
   block_individual_targeting: true
   maximum_saturation_score: 70
   maximum_group_outcome_gap: 0.25
+  # How per-replication saturation scores are combined for the gate: mean | max
+  saturation_aggregation: mean
 

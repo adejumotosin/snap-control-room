@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import { AppShell } from "./components/app-shell";
+import { dashboardData } from "./lib/dashboard";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SNAP Control Room",
-  description:
-    "A governed synthetic population intelligence and scenario simulation workspace.",
+  title: {
+    default: "SNAP Control Room",
+    template: "%s · SNAP Control Room",
+  },
+  description: "A governed synthetic population intelligence and scenario simulation workspace.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -17,8 +21,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body>{children}</body>
+    <html lang="en-GB" className="dark">
+      <body>
+        <AppShell version={dashboardData.version}>{children}</AppShell>
+      </body>
     </html>
   );
 }

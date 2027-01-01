@@ -16,6 +16,10 @@ class SimulationAgent:
     moral_profile: dict[str, float]
     concerns: dict[str, float]
     trust: float
+    # Clarity an agent needs before the information counts as understood.
+    # Drawn per agent at the start of a run (see run_sim), so the share of
+    # informed agents rises smoothly with clarity instead of jumping at 0.65.
+    comprehension_threshold: float = 0.65
     exposures: int = 0
     fatigue: float = 0.0
     adopted: bool = False
@@ -33,6 +37,7 @@ class SimulationAgent:
             moral_profile={k: float(v) for k, v in record.get("moral_profile", {}).items()},
             concerns={k: float(v) for k, v in record.get("concerns", {}).items()},
             trust=float(record.get("trust", 0.5)),
+            comprehension_threshold=float(record.get("comprehension_threshold", 0.65)),
         )
 
     def _weighted_alignment(self, weights: dict[str, float], traits: dict[str, float]) -> float:
@@ -60,7 +65,9 @@ class SimulationAgent:
         )
         probability = sigmoid(score)
         decision = random_value < probability
-        self.informed = self.informed or clarity >= 0.65
+        # Trusting agents give unclear material a little more benefit of the doubt.
+        effective_threshold = self.comprehension_threshold - 0.15 * (self.trust - 0.5)
+        self.informed = self.informed or clarity >= effective_threshold
         self.adopted = self.adopted or (decision and self.informed)
         trust_delta = 0.025 * (value_alignment - 0.5) + 0.025 * (clarity - 0.5) - 0.04 * self.fatigue
         self.trust = clamp(self.trust + trust_delta)

@@ -10,6 +10,11 @@ inputs, generated outputs, infrastructure examples, and automated tests.
 - **Dashboard:** Next.js App Router application deployed on Vercel.
 - **Hosted API:** same-origin health and scenario-preview routes under `/api`.
 - **Python engine:** complete local research engine under `engine/`.
+- **One source of truth:** every figure on the dashboard is read from
+  `app/generated/dashboard.json`, which `engine/snap.py export-dashboard`
+  writes from real engine outputs. CI fails if the two drift apart.
+- **Settings:** `engine/tools/config.yaml` controls seeds, thresholds,
+  replication counts, cohort limits and the embedding backend.
 - **Safety boundary:** the hosted preview cannot write data or authorise a real
   deployment. Full pipeline runs remain local and require human review.
 
@@ -23,7 +28,8 @@ npm run dev
 ```
 
 Open `http://localhost:3000`. The dashboard will connect to the built-in
-same-origin API automatically.
+same-origin API automatically. Each phase has its own page (`/radar`,
+`/twin`, `/architect`, `/simulation`, `/personas`, `/governance`).
 
 ## Run the complete Python engine locally
 
@@ -45,15 +51,36 @@ To point the dashboard at that local engine, create `.env.local` in the root:
 NEXT_PUBLIC_SNAP_API_URL=http://127.0.0.1:8000
 ```
 
-Then restart `npm run dev`.
+Then restart `npm run dev`. The Simulation Lab will then run the real engine
+for every preview. Without it, the hosted preview interpolates a grid of 1,331
+precomputed engine runs and says so on screen.
+
+## Refresh the dashboard data after changing the engine
+
+Any change to the engine, its inputs or `config.yaml` changes the outputs. Regenerate
+and commit both the outputs and the dashboard files:
+
+```powershell
+cd engine
+.venv\Scripts\python.exe snap.py demo --clean
+.venv\Scripts\python.exe snap.py export-dashboard
+```
+
+`snap.py export-dashboard --check` verifies without writing (about a minute,
+because it re-runs the whole scenario grid). `snap.py verify-audit` checks the
+hash-chained audit log.
 
 ## Verification
 
 Dashboard:
 
 ```powershell
-npm test
+npm test            # lint, types, unit tests (Vitest), production build
+npm run test:e2e    # Playwright: every route, axe accessibility checks, preview, API
 ```
+
+The first browser-test run needs `npx playwright install chromium`, or set
+`PLAYWRIGHT_CHROME_PATH` to an installed Chrome.
 
 Python engine:
 

@@ -6,9 +6,13 @@ import json
 from pathlib import Path
 from typing import Any, Iterable
 
-from phase1_radar.ingestion.embeddings import HashingEmbedder, SentenceTransformerEmbedder
+from phase1_radar.ingestion.embeddings import make_embedder
 from phase1_radar.ingestion.preprocess import preprocess_records
-from phase1_radar.ingestion.stores import LocalVectorStore, MilvusVectorStore, Neo4jEvidenceGraph
+from phase1_radar.ingestion.stores import (
+    LocalVectorStore,
+    MilvusVectorStore,
+    Neo4jEvidenceGraph,
+)
 from tools.utils import read_jsonl, write_json
 
 
@@ -46,17 +50,15 @@ def ingest_documents(
     *,
     embedding_backend: str = "hashing",
     dimension: int = 128,
+    model_name: str = "sentence-transformers/all-MiniLM-L6-v2",
     storage_backend: str = "local",
+    collection_name: str = "snap_documents",
     write_graph: bool = False,
+    mask_pii: bool = True,
 ) -> dict[str, Any]:
     records = load_records(input_paths)
-    chunks = preprocess_records(records)
-    if embedding_backend == "sentence-transformers":
-        embedder = SentenceTransformerEmbedder()
-    elif embedding_backend == "hashing":
-        embedder = HashingEmbedder(dimension=dimension)
-    else:
-        raise ValueError(f"Unknown embedding backend: {embedding_backend}")
+    chunks = preprocess_records(records, mask_pii=mask_pii)
+    embedder = make_embedder(embedding_backend, dimension=dimension, model_name=model_name)
 
     vectors = embedder.encode([chunk.text for chunk in chunks])
     indexed = []
@@ -68,7 +70,7 @@ def ingest_documents(
 
     target_dir = Path(output_dir)
     if storage_backend == "milvus":
-        store = MilvusVectorStore("snap_documents", embedder.dimension)
+        store = MilvusVectorStore(collection_name, embedder.dimension)
     elif storage_backend == "local":
         store = LocalVectorStore(target_dir / "evidence_index.jsonl")
     else:
@@ -85,10 +87,12 @@ def ingest_documents(
 
     manifest = {
         "documents_received": len(records),
+        "documents_unique": len({chunk.document_id for chunk in chunks}),
         "chunks_stored": stored,
         "graph_chunks_stored": graph_count,
         "embedding_backend": embedding_backend,
         "embedding_dimension": embedder.dimension,
+        "embedding_model": model_name if embedding_backend == "sentence-transformers" else None,
         "storage_backend": storage_backend,
     }
     write_json(manifest, target_dir / "ingestion_manifest.json")

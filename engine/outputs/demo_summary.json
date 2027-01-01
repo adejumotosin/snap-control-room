@@ -1,47 +1,95 @@
 {
   "agents_enriched": 240,
   "governance_gate": {
-    "maximum_group_outcome_gap": 0.013514,
+    "checks": [
+      {
+        "id": "saturation_score",
+        "label": "Saturation score",
+        "limit": 70.0,
+        "passed": false,
+        "rule": "below",
+        "value": 94.39
+      },
+      {
+        "id": "maximum_group_outcome_gap",
+        "label": "Group outcome gap",
+        "limit": 0.25,
+        "passed": true,
+        "rule": "at_most",
+        "value": 0.054207
+      },
+      {
+        "id": "minimum_cohort",
+        "label": "Smallest reported cohort",
+        "limit": 10,
+        "passed": true,
+        "rule": "at_least",
+        "value": 31
+      }
+    ],
+    "human_approval_required": true,
+    "human_approval_status": "not_requested",
+    "maximum_group_outcome_gap": 0.054207,
     "real_deployment_authorised": false,
+    "saturation_aggregation": "mean",
     "status": "blocked_pending_revision",
     "thresholds_passed": false
   },
   "outputs": {
-    "agents": "/workspace/scratch/777db48488b2/snap-project/outputs/twin/agents.jsonl",
-    "audit": "/workspace/scratch/777db48488b2/snap-project/outputs/governance/audit.jsonl",
-    "evidence_index": "/workspace/scratch/777db48488b2/snap-project/outputs/radar/evidence_index.jsonl",
-    "personas": "/workspace/scratch/777db48488b2/snap-project/outputs/deploy/personas.json",
-    "saturation": "/workspace/scratch/777db48488b2/snap-project/outputs/governance/saturation.json",
-    "simulation": "/workspace/scratch/777db48488b2/snap-project/outputs/simulation/aggregate_summary.json",
-    "strategy": "/workspace/scratch/777db48488b2/snap-project/outputs/architect/strategy.json"
+    "agents": "twin/agents.jsonl",
+    "audit": "governance/audit.jsonl",
+    "evidence_index": "radar/evidence_index.jsonl",
+    "governance_gate": "governance/gate.json",
+    "personas": "deploy/personas.json",
+    "saturation": "governance/saturation.json",
+    "simulation": "simulation/aggregate_summary.json",
+    "strategy": "architect/strategy.json"
   },
   "personas_created": 5,
   "radar": {
     "chunks_stored": 4,
     "documents_received": 4,
+    "documents_unique": 4,
     "embedding_backend": "hashing",
     "embedding_dimension": 128,
+    "embedding_model": null,
     "graph_chunks_stored": 0,
     "storage_backend": "local"
   },
   "saturation": {
     "agents": 240,
+    "aggregation": "mean",
     "components": {
       "frequency_pressure": 1.0,
-      "mean_exposures": 7.3875,
-      "mean_fatigue": 0.816,
+      "mean_exposures": 7.4442,
+      "mean_fatigue": 0.8129,
       "message_concentration": 1.0
     },
     "level": "high",
+    "max_score": 95.14,
+    "mean_score": 94.39,
+    "min_score": 93.56,
     "recommended_action": "Pause exposure and require a human review before resuming.",
-    "score": 94.48
+    "replication_scores": [
+      93.9,
+      93.56,
+      94.6,
+      95.14,
+      94.73
+    ],
+    "replications": 5,
+    "replications_at_or_above_threshold": 5,
+    "score": 94.39,
+    "threshold": 70.0
   },
   "simulation": {
     "agents": 240,
-    "maximum_group_outcome_gap": 0.013514,
-    "mean_adoption_rate": 0.996666,
-    "mean_final_trust": 0.545355,
+    "maximum_group_outcome_gap": 0.054207,
+    "mean_adoption_rate": 0.969167,
+    "mean_final_trust": 0.544486,
+    "mean_informed_rate": 0.9725,
     "replications": 5,
+    "seed": 42,
     "steps": 12
   },
   "simulation_authorised": true,
@@ -49,8 +97,15 @@
   "twin": {
     "converged": true,
     "iterations": 244,
+    "marginal_fields": [
+      "age_group",
+      "employment",
+      "income_group",
+      "location"
+    ],
     "maximum_marginal_error": 9.667613931618746e-09,
     "population_size": 240,
+    "random_seed": 42,
     "seed_cells": 12,
     "tolerance": 1e-08
   }

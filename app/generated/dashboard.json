@@ -1,0 +1,530 @@
+{
+  "architect": {
+    "evidence": [
+      {
+        "id": "doc-001",
+        "score": 0.297409,
+        "title": "Community listening note"
+      },
+      {
+        "id": "doc-003",
+        "score": 0.209946,
+        "title": "Small business roundtable"
+      },
+      {
+        "id": "doc-004",
+        "score": 0.108306,
+        "title": "Accessibility review"
+      }
+    ],
+    "guardrails": [
+      "No individual targeting",
+      "No deceptive claims",
+      "Provide opt-out and accessible alternatives",
+      "Human approval before deployment"
+    ],
+    "humanApprovalRequired": true,
+    "hypothesis": "Clear, relevant, voluntary information delivered through trusted channels will improve informed participation without excessive exposure.",
+    "intervention": {
+      "clarity": 0.85,
+      "dosage": 0.45,
+      "name": "Transparent community information campaign",
+      "reach": 0.62
+    },
+    "objective": "Increase informed and voluntary enrolment in a skills-to-employment programme",
+    "recommendations": [
+      "Use community review as evidence, not demographic stereotypes.",
+      "Validate translations with native speakers and accessibility reviewers."
+    ],
+    "reviews": [
+      {
+        "decision": "Proceed to simulation",
+        "passed": true,
+        "recommendations": [],
+        "reviewer": "Risk agent",
+        "risks": []
+      },
+      {
+        "decision": "Proceed with local validation",
+        "passed": true,
+        "recommendations": [
+          "Validate translations with native speakers and accessibility reviewers.",
+          "Use community review as evidence, not demographic stereotypes."
+        ],
+        "reviewer": "Cultural agent",
+        "risks": []
+      }
+    ],
+    "simulationAuthorised": true
+  },
+  "governance": {
+    "checks": [
+      {
+        "id": "saturation_score",
+        "label": "Saturation score",
+        "limit": 70.0,
+        "passed": false,
+        "rule": "below",
+        "value": 94.39
+      },
+      {
+        "id": "maximum_group_outcome_gap",
+        "label": "Group outcome gap",
+        "limit": 0.25,
+        "passed": true,
+        "rule": "at_most",
+        "value": 0.054207
+      },
+      {
+        "id": "minimum_cohort",
+        "label": "Smallest reported cohort",
+        "limit": 10,
+        "passed": true,
+        "rule": "at_least",
+        "value": 31
+      }
+    ],
+    "humanApprovalStatus": "not_requested",
+    "realDeploymentAuthorised": false,
+    "saturation": {
+      "aggregation": "mean",
+      "components": {
+        "frequencyPressure": 100.0,
+        "meanExposures": 7.4442,
+        "meanFatigue": 81.3,
+        "messageConcentration": 100.0
+      },
+      "level": "high",
+      "maxScore": 95.14,
+      "minScore": 93.56,
+      "recommendedAction": "Pause exposure and require a human review before resuming.",
+      "recommendedExposures": 4,
+      "replicationScores": [
+        93.9,
+        93.56,
+        94.6,
+        95.14,
+        94.73
+      ],
+      "score": 94.39,
+      "threshold": 70.0
+    },
+    "status": "blocked_pending_revision",
+    "thresholdsPassed": false
+  },
+  "personas": {
+    "cohortFields": [
+      "Location",
+      "Employment"
+    ],
+    "items": [
+      {
+        "ageMix": "25–34 largest (44%)",
+        "cohortSize": 68,
+        "dominantValue": "Fairness",
+        "id": "P-01",
+        "name": "Urban / Employed",
+        "personaId": "persona_0d1dbbdddb21995e",
+        "primaryNeed": "Employment"
+      },
+      {
+        "ageMix": "25–34 largest (53%)",
+        "cohortSize": 51,
+        "dominantValue": "Fairness",
+        "id": "P-02",
+        "name": "Rural / Self-employed",
+        "personaId": "persona_41ddec24f8534908",
+        "primaryNeed": "Affordability"
+      },
+      {
+        "ageMix": "50+ largest (53%)",
+        "cohortSize": 43,
+        "dominantValue": "Liberty",
+        "id": "P-03",
+        "name": "Rural / Unemployed",
+        "personaId": "persona_b0125ce2973976ce",
+        "primaryNeed": "Employment"
+      },
+      {
+        "ageMix": "25–34 largest (56%)",
+        "cohortSize": 41,
+        "dominantValue": "Care",
+        "id": "P-04",
+        "name": "Urban / Unemployed",
+        "personaId": "persona_6748d76733af183f",
+        "primaryNeed": "Employment"
+      },
+      {
+        "ageMix": "18–24 largest (100%)",
+        "cohortSize": 31,
+        "dominantValue": "Fairness",
+        "id": "P-05",
+        "name": "Urban / Student",
+        "personaId": "persona_ef7fe97d3e3ecc7a",
+        "primaryNeed": "Affordability"
+      }
+    ],
+    "minimumCohort": 10,
+    "suppressedAgents": 6
+  },
+  "radar": {
+    "chunksStored": 4,
+    "documentsReceived": 4,
+    "documentsUnique": 4,
+    "embeddingBackend": "hashing",
+    "embeddingDimension": 128,
+    "graphChunksStored": 0,
+    "query": "employment eligibility access trust clear information",
+    "records": [
+      {
+        "chunkId": "chunk_d8a19f10435774cc",
+        "excerpt": "Residents want clear information about training eligibility, transport support, and whether the programme leads to real employment.",
+        "id": "doc-001",
+        "score": 0.297409,
+        "source": "synthetic_demo",
+        "tags": [
+          "access",
+          "employment"
+        ],
+        "title": "Community listening note",
+        "usedInStrategy": true
+      },
+      {
+        "chunkId": "chunk_f06465cd2c5a3369",
+        "excerpt": "Business owners are willing to offer placements when onboarding is simple and responsibilities are clearly defined.",
+        "id": "doc-003",
+        "score": 0.209946,
+        "source": "synthetic_demo",
+        "tags": [
+          "business",
+          "delivery"
+        ],
+        "title": "Small business roundtable",
+        "usedInStrategy": true
+      },
+      {
+        "chunkId": "chunk_f8c0b495eb78ff60",
+        "excerpt": "People with disabilities requested accessible registration, multiple application channels, and practical support during training.",
+        "id": "doc-004",
+        "score": 0.108306,
+        "source": "synthetic_demo",
+        "tags": [
+          "accessibility",
+          "fairness"
+        ],
+        "title": "Accessibility review",
+        "usedInStrategy": true
+      },
+      {
+        "chunkId": "chunk_6bacba4cdf0453ce",
+        "excerpt": "Participants said trusted community organisations should explain the programme in plain language and publish the selection criteria.",
+        "id": "doc-002",
+        "score": 0.04398,
+        "source": "synthetic_demo",
+        "tags": [
+          "clarity",
+          "trust"
+        ],
+        "title": "Youth workshop summary",
+        "usedInStrategy": false
+      }
+    ],
+    "storageBackend": "local",
+    "topK": 3
+  },
+  "run": {
+    "audit": {
+      "events": 1,
+      "headHash": "d53f4c5a7e2d08a7791c6123e08b3ea754171f3d8f9fe2027599ee9e84c2ba2c",
+      "latest": [
+        {
+          "eventType": "demo_pipeline_completed",
+          "hash": "d53f4c5a7e2d",
+          "inputs": 5,
+          "outputs": 4,
+          "status": "blocked_pending_revision",
+          "timestamp": "2027-01-01T22:51:42.379876+00:00"
+        }
+      ],
+      "valid": true
+    },
+    "durationSeconds": 0.107,
+    "generatedAt": "2027-01-01T22:51:42.379876+00:00",
+    "runId": "audit_28eeaf0139405652"
+  },
+  "schemaVersion": 1,
+  "simulation": {
+    "agents": 240,
+    "groupGap": 5.42,
+    "intervention": {
+      "clarity": 0.85,
+      "dosage": 0.45,
+      "reach": 0.62
+    },
+    "maxAdoption": 97.92,
+    "meanAdoption": 96.92,
+    "meanInformed": 97.25,
+    "meanTrust": 54.45,
+    "minAdoption": 95.42,
+    "replications": 5,
+    "runs": [
+      {
+        "adoption": 97.92,
+        "replication": 1,
+        "saturation": 93.9,
+        "seed": 42,
+        "trust": 54.74
+      },
+      {
+        "adoption": 95.42,
+        "replication": 2,
+        "saturation": 93.56,
+        "seed": 43,
+        "trust": 54.64
+      },
+      {
+        "adoption": 97.92,
+        "replication": 3,
+        "saturation": 94.6,
+        "seed": 44,
+        "trust": 54.14
+      },
+      {
+        "adoption": 96.25,
+        "replication": 4,
+        "saturation": 95.14,
+        "seed": 45,
+        "trust": 54.55
+      },
+      {
+        "adoption": 97.08,
+        "replication": 5,
+        "saturation": 94.73,
+        "seed": 46,
+        "trust": 54.17
+      }
+    ],
+    "seed": 42,
+    "steps": 12,
+    "timeline": [
+      {
+        "adoption": 38.1,
+        "exposures": 0.61,
+        "fatigue": 0.7,
+        "informed": 58.8,
+        "step": 1,
+        "trust": 57.9
+      },
+      {
+        "adoption": 61.0,
+        "exposures": 1.24,
+        "fatigue": 1.5,
+        "informed": 84.8,
+        "step": 2,
+        "trust": 58.5
+      },
+      {
+        "adoption": 74.0,
+        "exposures": 1.86,
+        "fatigue": 2.2,
+        "informed": 92.1,
+        "step": 3,
+        "trust": 59.0
+      },
+      {
+        "adoption": 82.7,
+        "exposures": 2.46,
+        "fatigue": 4.1,
+        "informed": 94.9,
+        "step": 4,
+        "trust": 59.4
+      },
+      {
+        "adoption": 88.1,
+        "exposures": 3.08,
+        "fatigue": 8.0,
+        "informed": 96.3,
+        "step": 5,
+        "trust": 59.8
+      },
+      {
+        "adoption": 91.8,
+        "exposures": 3.73,
+        "fatigue": 14.6,
+        "informed": 97.0,
+        "step": 6,
+        "trust": 59.9
+      },
+      {
+        "adoption": 93.8,
+        "exposures": 4.35,
+        "fatigue": 24.2,
+        "informed": 97.2,
+        "step": 7,
+        "trust": 59.8
+      },
+      {
+        "adoption": 95.0,
+        "exposures": 4.97,
+        "fatigue": 36.2,
+        "informed": 97.2,
+        "step": 8,
+        "trust": 59.3
+      },
+      {
+        "adoption": 95.9,
+        "exposures": 5.58,
+        "fatigue": 48.9,
+        "informed": 97.2,
+        "step": 9,
+        "trust": 58.5
+      },
+      {
+        "adoption": 96.6,
+        "exposures": 6.21,
+        "fatigue": 61.6,
+        "informed": 97.2,
+        "step": 10,
+        "trust": 57.4
+      },
+      {
+        "adoption": 96.8,
+        "exposures": 6.82,
+        "fatigue": 72.1,
+        "informed": 97.2,
+        "step": 11,
+        "trust": 56.0
+      },
+      {
+        "adoption": 96.9,
+        "exposures": 7.44,
+        "fatigue": 81.3,
+        "informed": 97.2,
+        "step": 12,
+        "trust": 54.4
+      }
+    ]
+  },
+  "twin": {
+    "converged": true,
+    "distributions": [
+      {
+        "field": "age_group",
+        "label": "Age group",
+        "values": [
+          {
+            "actual": 28.7,
+            "name": "18–24",
+            "target": 25.0
+          },
+          {
+            "actual": 33.3,
+            "name": "25–34",
+            "target": 35.0
+          },
+          {
+            "actual": 20.8,
+            "name": "35–49",
+            "target": 25.0
+          },
+          {
+            "actual": 17.1,
+            "name": "50+",
+            "target": 15.0
+          }
+        ]
+      },
+      {
+        "field": "location",
+        "label": "Location",
+        "values": [
+          {
+            "actual": 58.3,
+            "name": "Urban",
+            "target": 62.0
+          },
+          {
+            "actual": 41.7,
+            "name": "Rural",
+            "target": 38.0
+          }
+        ]
+      },
+      {
+        "field": "income_group",
+        "label": "Income group",
+        "values": [
+          {
+            "actual": 59.6,
+            "name": "Low",
+            "target": 58.0
+          },
+          {
+            "actual": 40.4,
+            "name": "Middle",
+            "target": 42.0
+          }
+        ]
+      },
+      {
+        "field": "employment",
+        "label": "Employment",
+        "values": [
+          {
+            "actual": 12.9,
+            "name": "Student",
+            "target": 12.0
+          },
+          {
+            "actual": 35.0,
+            "name": "Unemployed",
+            "target": 31.0
+          },
+          {
+            "actual": 30.8,
+            "name": "Employed",
+            "target": 34.0
+          },
+          {
+            "actual": 21.2,
+            "name": "Self-employed",
+            "target": 23.0
+          }
+        ]
+      }
+    ],
+    "iterations": 244,
+    "marginalFields": 4,
+    "maximumMarginalError": 9.667613931618746e-09,
+    "populationSize": 240,
+    "seedCells": 12,
+    "tolerance": 1e-08,
+    "valueProfile": [
+      {
+        "name": "Fairness",
+        "value": 54.7
+      },
+      {
+        "name": "Care",
+        "value": 53.7
+      },
+      {
+        "name": "Loyalty",
+        "value": 52.0
+      },
+      {
+        "name": "Liberty",
+        "value": 51.9
+      },
+      {
+        "name": "Authority",
+        "value": 50.3
+      },
+      {
+        "name": "Sanctity",
+        "value": 49.7
+      }
+    ]
+  },
+  "version": "0.3.0"
+}

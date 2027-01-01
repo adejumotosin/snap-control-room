@@ -9,7 +9,6 @@ from typing import Any
 
 from tools.utils import clamp, read_jsonl, write_jsonl
 
-
 DIMENSIONS = ("care", "fairness", "loyalty", "authority", "sanctity", "liberty")
 
 

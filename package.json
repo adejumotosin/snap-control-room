@@ -1,6 +1,6 @@
 {
   "name": "snap-control-room",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Governed synthetic population intelligence and scenario simulation workspace",
   "engines": {
@@ -12,21 +12,29 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "npm run lint && npm run typecheck && npm run build",
-    "test:engine": "cd engine && python -m unittest discover -s tests -v"
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test": "npm run lint && npm run typecheck && npm run test:unit && npm run build",
+    "test:all": "npm test && npm run test:e2e",
+    "test:engine": "cd engine && python -m unittest discover -s tests -v",
+    "data:refresh": "cd engine && python snap.py demo --clean && python snap.py export-dashboard",
+    "data:check": "cd engine && python snap.py export-dashboard --check"
   },
   "dependencies": {
-    "next": "16.2.6",
-    "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "eslint": "9.39.4",
-    "eslint-config-next": "16.2.6",
-    "typescript": "5.9.3"
+    "eslint-config-next": "16.5.3",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
   },
   "type": "module"
 }

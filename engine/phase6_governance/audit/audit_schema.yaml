@@ -1,4 +1,4 @@
-schema_version: 1.0.0
+schema_version: 1.1.0
 required:
   - audit_id
   - timestamp_utc
@@ -7,6 +7,9 @@ required:
   - approval_status
   - inputs
   - outputs
+  - chain_version
+  - prev_hash
+  - event_hash
 allowed_approval_statuses:
   - not_requested
   - pending
@@ -26,8 +29,18 @@ fields:
     item_fields: [path, sha256, exists]
   runtime: {type: mapping}
   metadata: {type: mapping}
+  chain_version: {type: integer, const: 1}
+  prev_hash:
+    type: string
+    description: event_hash of the previous line; 64 zeros for the first event
+  event_hash:
+    type: string
+    description: SHA-256 of the event's canonical JSON (sorted keys, no whitespace) excluding event_hash
 retention:
   append_only: true
+  hash_chained: true
+  verify_with: python snap.py verify-audit
+  anchor_head_hash: recommended for production (external, operator-independent store)
   recommended_minimum_days: 365
   production_storage: access_controlled_immutable_store
 

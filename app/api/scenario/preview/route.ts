@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { calculateScenario, isScenarioInputs } from "../../../scenario";
+import { scenarioGrid } from "../../../lib/grid";
+import { isScenarioInputs, previewFromGrid } from "../../../lib/scenario";
 
 export async function POST(request: Request) {
   let payload: unknown;
@@ -16,7 +17,8 @@ export async function POST(request: Request) {
     );
   }
 
-  return NextResponse.json(calculateScenario(payload), {
+  const { reach, clarity, dosage } = payload;
+  return NextResponse.json(previewFromGrid(scenarioGrid, { reach, clarity, dosage }), {
     headers: { "Cache-Control": "no-store" },
   });
 }

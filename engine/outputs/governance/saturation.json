@@ -1,12 +1,26 @@
 {
   "agents": 240,
+  "aggregation": "mean",
   "components": {
     "frequency_pressure": 1.0,
-    "mean_exposures": 7.3875,
-    "mean_fatigue": 0.816,
+    "mean_exposures": 7.4442,
+    "mean_fatigue": 0.8129,
     "message_concentration": 1.0
   },
   "level": "high",
+  "max_score": 95.14,
+  "mean_score": 94.39,
+  "min_score": 93.56,
   "recommended_action": "Pause exposure and require a human review before resuming.",
-  "score": 94.48
+  "replication_scores": [
+    93.9,
+    93.56,
+    94.6,
+    95.14,
+    94.73
+  ],
+  "replications": 5,
+  "replications_at_or_above_threshold": 5,
+  "score": 94.39,
+  "threshold": 70.0
 }
