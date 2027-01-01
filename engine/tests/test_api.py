@@ -6,11 +6,13 @@ try:
     from fastapi.testclient import TestClient
 
     from api.main import app
-except ImportError:  # the API extra is optional: pip install -e ".[api]"
+except (ImportError, RuntimeError):
+    # Optional: pip install -e ".[api,dev]". Recent Starlette raises RuntimeError
+    # (not ImportError) when its HTTP client dependency is missing.
     TestClient = None
 
 
-@unittest.skipIf(TestClient is None, "fastapi is not installed")
+@unittest.skipIf(TestClient is None, "fastapi test client is not installed")
 class LocalApiTests(unittest.TestCase):
     def setUp(self) -> None:
         self.client = TestClient(app)
