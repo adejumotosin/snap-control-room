@@ -8,7 +8,11 @@ from typing import Any, Iterable
 
 from phase1_radar.ingestion.embeddings import make_embedder
 from phase1_radar.ingestion.preprocess import preprocess_records
-from phase1_radar.ingestion.stores import LocalVectorStore, MilvusVectorStore, Neo4jEvidenceGraph
+from phase1_radar.ingestion.stores import (
+    LocalVectorStore,
+    MilvusVectorStore,
+    Neo4jEvidenceGraph,
+)
 from tools.utils import read_jsonl, write_json
 
 

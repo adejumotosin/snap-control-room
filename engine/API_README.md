@@ -11,6 +11,11 @@ python -m venv .venv
 
 Open `http://127.0.0.1:8000/docs` for the generated API explorer.
 
+`POST /api/scenario/preview` runs the real simulation (all configured
+replications) for the supplied reach, clarity and dosage and returns
+`"method": "engine_run"`. At the committed scenario's inputs it returns exactly
+the committed demo figures.
+
 The server binds to localhost by default. CORS is limited to common local
 frontend development origins. Set `SNAP_ALLOWED_ORIGINS` to a comma-separated
 list when using another local port. Do not expose the demonstration run endpoint

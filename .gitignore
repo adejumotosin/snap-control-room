@@ -28,3 +28,6 @@ snap-project/
 .DS_Store
 .vscode/
 *.log
+test-results/
+playwright-report/
+tsconfig.tsbuildinfo
