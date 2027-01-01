@@ -64,7 +64,7 @@ export function OverviewView({ data }: { data: DashboardData }) {
         <aside className={blocked ? "decision-card panel" : "decision-card panel decision-pass"} aria-label="Governance decision">
           <div className="decision-topline">
             <span>Governance gate</span>
-            <span className="severity-pill">{saturation.level === "high" ? "High saturation" : `${saturation.level} saturation`}</span>
+            <span className="severity-pill">{`${saturation.level.charAt(0).toUpperCase()}${saturation.level.slice(1)} saturation`}</span>
           </div>
           <div>
             <div className="decision-score">{saturation.score}</div>

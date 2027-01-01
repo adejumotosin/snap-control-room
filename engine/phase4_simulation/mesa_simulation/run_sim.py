@@ -8,6 +8,11 @@ from typing import Any
 
 from phase4_simulation.analysis.summarize import summarize_agents
 from phase4_simulation.mesa_simulation.agents import SimulationAgent
+from phase4_simulation.mesa_simulation.messages import (
+    MessageScheduler,
+    resolve_messages,
+    rotation_for,
+)
 from phase6_governance.monitoring.saturation_index import calculate_saturation_index
 from tools.utils import load_yaml, read_jsonl, write_json, write_jsonl
 
@@ -48,10 +53,14 @@ def simulate_replication(
     if steps <= 0:
         raise ValueError("steps must be positive")
     rng = random.Random(seed)
+    variants = resolve_messages(intervention)
+    scheduler = MessageScheduler(variants, rotation_for(intervention), rng)
+    framings = {variant.id: variant.framing(intervention) for variant in variants}
     agents = [SimulationAgent.from_record(record) for record in records]
     for agent, record in zip(agents, records):
         if "comprehension_threshold" not in record:
             agent.comprehension_threshold = _draw_threshold(rng)
+        scheduler.start(agent.agent_id)
     events: list[dict[str, Any]] = []
     timeline: list[dict[str, Any]] = []
     reach = max(0.0, min(1.0, float(intervention.get("reach", 0.5))))
@@ -62,10 +71,16 @@ def simulate_replication(
             agent = agents[index]
             if rng.random() > reach:
                 continue
-            event = agent.respond(intervention, rng.random(), step)
+            message = scheduler.choose(agent.agent_id)
+            event = agent.respond(framings[message.id], rng.random(), step)
             events.append({"agent_id": agent.agent_id, **event})
         timeline.append(_step_metrics(step, agents))
-    return {"states": [agent.snapshot() for agent in agents], "events": events, "timeline": timeline}
+    return {
+        "states": [agent.snapshot() for agent in agents],
+        "events": events,
+        "timeline": timeline,
+        "message_ids": [variant.id for variant in variants],
+    }
 
 
 def simulate_once(
@@ -77,6 +92,14 @@ def simulate_once(
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     result = simulate_replication(records, intervention, steps=steps, seed=seed)
     return result["states"], result["events"]
+
+
+def _message_mix(events: list[dict[str, Any]], message_ids: list[str]) -> dict[str, float]:
+    total = len(events)
+    counts = {message_id: 0 for message_id in message_ids}
+    for event in events:
+        counts[event["message_id"]] = counts.get(event["message_id"], 0) + 1
+    return {key: round(value / total, 6) if total else 0.0 for key, value in counts.items()}
 
 
 def _mean(values: list[float]) -> float:
@@ -120,8 +143,11 @@ def run_simulation(
         summary["replication"] = replication + 1
         summary["seed"] = seed + replication
         summary["saturation"] = calculate_saturation_index(
-            result["states"], recommended_exposures=recommended_exposures
+            result["states"],
+            recommended_exposures=recommended_exposures,
+            available_messages=len(result["message_ids"]),
         )
+        summary["message_mix"] = _message_mix(result["events"], result["message_ids"])
         summary["timeline"] = result["timeline"]
         if write_outputs:
             replication_dir = target_dir / f"replication_{replication + 1:03d}"
@@ -149,6 +175,15 @@ def run_simulation(
         "mean_final_trust": _mean(trust_means),
         "maximum_group_outcome_gap": max(group_gaps),
         "timeline": _aggregate_timelines(timelines),
+        "messages": [
+            {"id": variant.id, "name": variant.name, "summary": variant.summary, "share": variant.share}
+            for variant in resolve_messages(intervention)
+        ],
+        "message_rotation": rotation_for(intervention),
+        "message_mix": {
+            message_id: _mean([summary["message_mix"][message_id] for summary in summaries])
+            for message_id in summaries[0]["message_mix"]
+        },
         "replication_summaries": summaries,
     }
     if write_outputs:

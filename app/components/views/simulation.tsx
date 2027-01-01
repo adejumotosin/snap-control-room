@@ -199,6 +199,23 @@ export function SimulationView({ simulation, governance, grid }: Props) {
             { name: "Fatigue %", values: simulation.timeline.map((row) => row.fatigue), className: "series-danger" },
           ]}
         />
+        <div className="message-mix">
+          <h3>
+            Exposure share by message ·{" "}
+            {simulation.messageRotation === "round_robin" ? "rotated per agent" : "weighted by share"}
+          </h3>
+          {simulation.messageMix.map((message) => (
+            <div className="bar-row" key={message.id}>
+              <div>
+                <span>{message.name}</span>
+                <strong>{message.share}%</strong>
+              </div>
+              <div className="bar-track" aria-hidden="true">
+                <i style={{ width: `${message.share}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
         <table className="data-table">
           <caption className="sr-only">Results for each replication</caption>
           <thead>

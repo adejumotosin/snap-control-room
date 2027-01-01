@@ -22,9 +22,9 @@ export function GovernanceView({ governance, run }: { governance: DashboardData[
       label: "Message concentration",
       value: saturation.components.messageConcentration,
       note:
-        saturation.components.messageConcentration >= 100
+        saturation.availableMessages <= 1
           ? "Single message variant, so this is always at maximum · weight 25%"
-          : "Share of exposure on the dominant message · weight 25%",
+          : `How often each person saw the same one of ${saturation.availableMessages} variants (0% = evenly rotated) · weight 25%`,
     },
   ];
   const approvalCheck = { label: "Human approval", value: humanise(governance.humanApprovalStatus) };

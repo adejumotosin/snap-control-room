@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.4.0
+
+Message variants
+- Scenarios can define `intervention.messages`: up to 12 variants that share
+  the campaign's reach, clarity and dosage but reframe it (`value_weights`,
+  `concern_weights`). `message_rotation` is `round_robin` (default: each
+  agent cycles through the variants) or `weighted` (random by `share`).
+- Saturation's message-concentration term is now measured per agent: how
+  often each repeatedly exposed person saw the same variant, normalised so an
+  even rotation scores 0 and a single message scores 1. Previously it was
+  always 1 (a fixed 25 points).
+- Scenarios without `messages` are unchanged: results match 0.3.0 exactly.
+- The demo scenario has three variants grounded in the Radar evidence
+  (eligibility, outcomes, practical support).
+
+Effect on the demo
+- Saturation falls from 94.39 to 69.31 (runs 68.5–69.8) against a limit of 70,
+  so the gate moves from "blocked pending revision" to "pending human
+  approval". Real deployment remains unauthorised. Frequency is unchanged:
+  about 7.5 exposures per agent against 4 recommended, with 81% mean fatigue.
+
+Dashboard
+- Architect lists the message variants; Simulation shows each variant's share
+  of exposures; Governance explains the concentration term.
+
 ## 0.3.0
 
 Dashboard credibility

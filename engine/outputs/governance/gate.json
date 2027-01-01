@@ -4,9 +4,9 @@
       "id": "saturation_score",
       "label": "Saturation score",
       "limit": 70.0,
-      "passed": false,
+      "passed": true,
       "rule": "below",
-      "value": 94.39
+      "value": 69.31
     },
     {
       "id": "maximum_group_outcome_gap",
@@ -14,7 +14,7 @@
       "limit": 0.25,
       "passed": true,
       "rule": "at_most",
-      "value": 0.054207
+      "value": 0.055663
     },
     {
       "id": "minimum_cohort",
@@ -27,9 +27,9 @@
   ],
   "human_approval_required": true,
   "human_approval_status": "not_requested",
-  "maximum_group_outcome_gap": 0.054207,
+  "maximum_group_outcome_gap": 0.055663,
   "real_deployment_authorised": false,
   "saturation_aggregation": "mean",
-  "status": "blocked_pending_revision",
-  "thresholds_passed": false
+  "status": "pending_human_approval",
+  "thresholds_passed": true
 }
