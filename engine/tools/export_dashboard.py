@@ -21,6 +21,7 @@ from typing import Any
 
 from phase1_radar.ingestion.search import search_local_index
 from phase3_architect.executive_agents.risk_agent import RISK_RULES
+from phase4_simulation.mesa_simulation.messages import resolve_messages, rotation_for
 from phase4_simulation.scenario_preview import preview_scenario
 from phase6_governance.audit.audit_logger import verify_audit_log
 from tools.config import load_config
@@ -154,6 +155,11 @@ def _architect(outputs: Path) -> dict[str, Any]:
             "clarity": intervention["clarity"],
             "dosage": intervention["dosage"],
         },
+        "messages": [
+            {"id": variant.id, "name": variant.name, "summary": variant.summary, "share": variant.share}
+            for variant in resolve_messages(intervention)
+        ],
+        "messageRotation": rotation_for(intervention),
         "guardrails": [_label(item) for item in proposal["guardrails"]],
         "recommendations": proposal.get("review_recommendations", []),
         "simulationAuthorised": strategy["simulation_authorised"],
@@ -189,6 +195,15 @@ def _simulation(outputs: Path) -> dict[str, Any]:
         "meanInformed": _percent(aggregate["mean_informed_rate"]),
         "meanTrust": _percent(aggregate["mean_final_trust"]),
         "groupGap": _percent(aggregate["maximum_group_outcome_gap"]),
+        "messageRotation": aggregate.get("message_rotation", "round_robin"),
+        "messageMix": [
+            {
+                "id": message["id"],
+                "name": message["name"],
+                "share": _percent(aggregate.get("message_mix", {}).get(message["id"], 0.0), 1),
+            }
+            for message in aggregate.get("messages", [{"id": "default", "name": "Single message"}])
+        ],
         "timeline": [
             {
                 "step": row["step"],
@@ -251,6 +266,8 @@ def _governance(outputs: Path, config: dict[str, Any]) -> dict[str, Any]:
         "status": gate["status"],
         "thresholdsPassed": gate["thresholds_passed"],
         "realDeploymentAuthorised": gate["real_deployment_authorised"],
+        "failedChecks": gate.get("failed_checks", []),
+        "recommendedAction": gate.get("recommended_action", saturation["recommended_action"]),
         "humanApprovalStatus": gate["human_approval_status"],
         "checks": gate["checks"],
         "saturation": {
@@ -263,6 +280,9 @@ def _governance(outputs: Path, config: dict[str, Any]) -> dict[str, Any]:
             "maxScore": saturation["max_score"],
             "recommendedAction": saturation["recommended_action"],
             "recommendedExposures": int(config["simulation"]["maximum_recommended_exposures"]),
+            "availableMessages": len(
+                _read_json(outputs / "simulation/aggregate_summary.json").get("messages", [None])
+            ),
             "components": {
                 "meanExposures": components["mean_exposures"],
                 "frequencyPressure": _percent(components["frequency_pressure"], 1),
@@ -335,6 +355,7 @@ def grid_point(outputs: Path, config: dict[str, Any], reach: float, clarity: flo
         "trust": preview["final_trust"],
         "saturation": preview["saturation_score"],
         "groupGap": preview["maximum_group_outcome_gap"],
+        "exposures": preview["mean_exposures"],
     }
 
 
@@ -345,6 +366,7 @@ def build_scenario_grid(outputs: Path, config: dict[str, Any]) -> dict[str, Any]
         "trust": [],
         "saturation": [],
         "groupGap": [],
+        "exposures": [],
     }
     for reach, clarity, dosage in grid_points():
         point = grid_point(outputs, config, reach, clarity, dosage)
@@ -367,6 +389,7 @@ def build_scenario_grid(outputs: Path, config: dict[str, Any]) -> dict[str, Any]
         "thresholds": {
             "maximumSaturation": float(governance["maximum_saturation_score"]),
             "maximumGroupGap": _percent(governance["maximum_group_outcome_gap"]),
+            "maximumMeanExposures": float(config["simulation"]["maximum_recommended_exposures"]),
         },
         "riskRules": {
             "maximumReach": RISK_RULES["maximum_reach"],

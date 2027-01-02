@@ -19,6 +19,7 @@ from phase6_governance.audit.audit_logger import (
     create_audit_event,
     verify_audit_log,
 )
+from phase6_governance.gate import evaluate_governance_gate
 from phase6_governance.monitoring.saturation_index import aggregate_saturation
 from tools.config import load_config
 from tools.utils import write_json
@@ -49,54 +50,6 @@ def _relative(path: Path, base: Path) -> str:
         return path.resolve().relative_to(base.resolve()).as_posix()
     except ValueError:
         return path.as_posix()
-
-
-def evaluate_governance_gate(
-    *,
-    saturation: dict[str, Any],
-    group_gap: float,
-    smallest_cohort: int | None,
-    config: dict[str, Any],
-) -> dict[str, Any]:
-    governance = config["governance"]
-    minimum_cohort = int(config["privacy"]["minimum_persona_cohort"])
-    checks = [
-        {
-            "id": "saturation_score",
-            "label": "Saturation score",
-            "value": saturation["score"],
-            "limit": float(governance["maximum_saturation_score"]),
-            "rule": "below",
-            "passed": saturation["score"] < float(governance["maximum_saturation_score"]),
-        },
-        {
-            "id": "maximum_group_outcome_gap",
-            "label": "Group outcome gap",
-            "value": group_gap,
-            "limit": float(governance["maximum_group_outcome_gap"]),
-            "rule": "at_most",
-            "passed": group_gap <= float(governance["maximum_group_outcome_gap"]),
-        },
-        {
-            "id": "minimum_cohort",
-            "label": "Smallest reported cohort",
-            "value": smallest_cohort,
-            "limit": minimum_cohort,
-            "rule": "at_least",
-            "passed": smallest_cohort is None or smallest_cohort >= minimum_cohort,
-        },
-    ]
-    thresholds_passed = all(check["passed"] for check in checks)
-    return {
-        "checks": checks,
-        "thresholds_passed": thresholds_passed,
-        "maximum_group_outcome_gap": group_gap,
-        "saturation_aggregation": saturation["aggregation"],
-        "human_approval_required": bool(governance["require_human_approval"]),
-        "human_approval_status": "not_requested",
-        "real_deployment_authorised": False,
-        "status": "pending_human_approval" if thresholds_passed else "blocked_pending_revision",
-    }
 
 
 def run_demo(

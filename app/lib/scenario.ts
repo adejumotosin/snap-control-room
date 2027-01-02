@@ -17,12 +17,12 @@ export type ScenarioGrid = {
   axis: number[];
   order: ["reach", "clarity", "dosage"];
   engine: { agents: number; steps: number; replications: number; seed: number; runs: number };
-  thresholds: { maximumSaturation: number; maximumGroupGap: number };
+  thresholds: { maximumSaturation: number; maximumGroupGap: number; maximumMeanExposures: number };
   riskRules: { maximumReach: number; maximumDosage: number; minimumClarity: number };
   fields: Record<GridField, number[]>;
 };
 
-export type GridField = "adoption" | "informed" | "trust" | "saturation" | "groupGap";
+export type GridField = "adoption" | "informed" | "trust" | "saturation" | "groupGap" | "exposures";
 
 export type PreviewMethod = "engine_run" | "interpolated_engine_grid" | "committed_engine_run";
 
@@ -35,6 +35,8 @@ export type ScenarioPreview = {
   final_trust: number;
   saturation_score: number;
   maximum_group_outcome_gap: number;
+  mean_exposures: number;
+  failed_checks: string[];
   risk_review: { decision: "revise" | "proceed_to_simulation"; risks: Array<{ severity: string; risk: string }> };
   governance_status: GovernanceStatus;
   real_deployment_authorised: false;
@@ -98,22 +100,31 @@ export function reviewRisk(grid: ScenarioGrid, inputs: ScenarioInputs): Scenario
   };
 }
 
+export type GateInputs = { saturation: number; groupGap: number; exposures: number };
+
+/** Same checks as engine/phase6_governance/gate.py (without the persona cohort check). */
+export function failedChecks(grid: ScenarioGrid, inputs: GateInputs): string[] {
+  const failed: string[] = [];
+  if (!(inputs.saturation < grid.thresholds.maximumSaturation)) failed.push("saturation_score");
+  if (inputs.exposures > grid.thresholds.maximumMeanExposures) failed.push("mean_exposures");
+  if (inputs.groupGap > grid.thresholds.maximumGroupGap) failed.push("maximum_group_outcome_gap");
+  return failed;
+}
+
 export function governanceStatus(
   grid: ScenarioGrid,
-  saturation: number,
-  groupGap: number,
+  inputs: GateInputs,
   risk: ScenarioPreview["risk_review"],
 ): GovernanceStatus {
   if (risk.decision === "revise") return "blocked_by_risk_review";
-  if (saturation < grid.thresholds.maximumSaturation && groupGap <= grid.thresholds.maximumGroupGap) {
-    return "pending_human_approval";
-  }
-  return "blocked_pending_revision";
+  return failedChecks(grid, inputs).length === 0 ? "pending_human_approval" : "blocked_pending_revision";
 }
 
 export function previewFromGrid(grid: ScenarioGrid, inputs: ScenarioInputs): ScenarioPreview {
   const saturation = interpolate(grid, "saturation", inputs);
   const groupGap = interpolate(grid, "groupGap", inputs);
+  const exposures = interpolate(grid, "exposures", inputs);
+  const gate = { saturation, groupGap, exposures };
   const risk = reviewRisk(grid, inputs);
   return {
     preview_only: true,
@@ -124,8 +135,10 @@ export function previewFromGrid(grid: ScenarioGrid, inputs: ScenarioInputs): Sce
     final_trust: interpolate(grid, "trust", inputs),
     saturation_score: saturation,
     maximum_group_outcome_gap: groupGap,
+    mean_exposures: exposures,
+    failed_checks: failedChecks(grid, gate),
     risk_review: risk,
-    governance_status: governanceStatus(grid, saturation, groupGap, risk),
+    governance_status: governanceStatus(grid, gate, risk),
     real_deployment_authorised: false,
     grid: {
       step: grid.axis[1] - grid.axis[0],
@@ -134,6 +147,13 @@ export function previewFromGrid(grid: ScenarioGrid, inputs: ScenarioInputs): Sce
     },
   };
 }
+
+export const CHECK_LABELS: Record<string, string> = {
+  saturation_score: "saturation at or above the limit",
+  mean_exposures: "too many exposures per person",
+  maximum_group_outcome_gap: "group outcome gap too wide",
+  minimum_cohort: "a cohort below the minimum size",
+};
 
 export function methodLabel(preview: Pick<ScenarioPreview, "method" | "grid">, replications: number): string {
   if (preview.method === "engine_run") {

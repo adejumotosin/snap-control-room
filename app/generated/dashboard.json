@@ -31,6 +31,27 @@
       "name": "Transparent community information campaign",
       "reach": 0.62
     },
+    "messageRotation": "round_robin",
+    "messages": [
+      {
+        "id": "eligibility",
+        "name": "Who can apply and how",
+        "share": 1.0,
+        "summary": "Publishes the selection criteria and every application channel."
+      },
+      {
+        "id": "outcomes",
+        "name": "Where the programme leads",
+        "share": 1.0,
+        "summary": "Explains placements with local employers, without promising a job."
+      },
+      {
+        "id": "support",
+        "name": "Practical support during training",
+        "share": 1.0,
+        "summary": "Covers transport support, accessible registration and help while training."
+      }
+    ],
     "objective": "Increase informed and voluntary enrolment in a skills-to-employment programme",
     "recommendations": [
       "Use community review as evidence, not demographic stereotypes.",
@@ -63,9 +84,17 @@
         "id": "saturation_score",
         "label": "Saturation score",
         "limit": 70.0,
-        "passed": false,
+        "passed": true,
         "rule": "below",
-        "value": 94.39
+        "value": 69.31
+      },
+      {
+        "id": "mean_exposures",
+        "label": "Mean exposures per agent",
+        "limit": 4.0,
+        "passed": false,
+        "rule": "at_most",
+        "value": 7.47
       },
       {
         "id": "maximum_group_outcome_gap",
@@ -73,7 +102,7 @@
         "limit": 0.25,
         "passed": true,
         "rule": "at_most",
-        "value": 0.054207
+        "value": 0.055663
       },
       {
         "id": "minimum_cohort",
@@ -84,29 +113,34 @@
         "value": 31
       }
     ],
+    "failedChecks": [
+      "mean_exposures"
+    ],
     "humanApprovalStatus": "not_requested",
     "realDeploymentAuthorised": false,
+    "recommendedAction": "Reduce reach or the number of steps so each person sees the campaign less often.",
     "saturation": {
       "aggregation": "mean",
+      "availableMessages": 3,
       "components": {
         "frequencyPressure": 100.0,
-        "meanExposures": 7.4442,
-        "meanFatigue": 81.3,
-        "messageConcentration": 100.0
+        "meanExposures": 7.4658,
+        "meanFatigue": 81.0,
+        "messageConcentration": 0.0
       },
-      "level": "high",
-      "maxScore": 95.14,
-      "minScore": 93.56,
-      "recommendedAction": "Pause exposure and require a human review before resuming.",
+      "level": "moderate",
+      "maxScore": 69.79,
+      "minScore": 68.53,
+      "recommendedAction": "Reduce frequency or increase useful message variety.",
       "recommendedExposures": 4,
       "replicationScores": [
-        93.9,
-        93.56,
-        94.6,
-        95.14,
-        94.73
+        69.79,
+        69.33,
+        68.53,
+        69.34,
+        69.54
       ],
-      "score": 94.39,
+      "score": 69.31,
       "threshold": 70.0
     },
     "status": "blocked_pending_revision",
@@ -235,173 +269,191 @@
   "run": {
     "audit": {
       "events": 1,
-      "headHash": "d53f4c5a7e2d08a7791c6123e08b3ea754171f3d8f9fe2027599ee9e84c2ba2c",
+      "headHash": "67c97c1eed65b596f166bdd13e167a6a90b25d0b7e4ec787f5473033c175aeb6",
       "latest": [
         {
           "eventType": "demo_pipeline_completed",
-          "hash": "d53f4c5a7e2d",
+          "hash": "67c97c1eed65",
           "inputs": 5,
           "outputs": 4,
           "status": "blocked_pending_revision",
-          "timestamp": "2027-01-01T22:51:42.379876+00:00"
+          "timestamp": "2027-01-02T00:02:39.082101+00:00"
         }
       ],
       "valid": true
     },
-    "durationSeconds": 0.107,
-    "generatedAt": "2027-01-01T22:51:42.379876+00:00",
-    "runId": "audit_28eeaf0139405652"
+    "durationSeconds": 0.113,
+    "generatedAt": "2027-01-02T00:02:39.082101+00:00",
+    "runId": "audit_8a1889997bdc3d87"
   },
   "schemaVersion": 1,
   "simulation": {
     "agents": 240,
-    "groupGap": 5.42,
+    "groupGap": 5.57,
     "intervention": {
       "clarity": 0.85,
       "dosage": 0.45,
       "reach": 0.62
     },
-    "maxAdoption": 97.92,
-    "meanAdoption": 96.92,
-    "meanInformed": 97.25,
-    "meanTrust": 54.45,
-    "minAdoption": 95.42,
+    "maxAdoption": 98.75,
+    "meanAdoption": 97.67,
+    "meanInformed": 98.17,
+    "meanTrust": 54.34,
+    "messageMix": [
+      {
+        "id": "eligibility",
+        "name": "Who can apply and how",
+        "share": 33.3
+      },
+      {
+        "id": "outcomes",
+        "name": "Where the programme leads",
+        "share": 33.4
+      },
+      {
+        "id": "support",
+        "name": "Practical support during training",
+        "share": 33.3
+      }
+    ],
+    "messageRotation": "round_robin",
+    "minAdoption": 96.25,
     "replications": 5,
     "runs": [
       {
-        "adoption": 97.92,
+        "adoption": 97.5,
         "replication": 1,
-        "saturation": 93.9,
+        "saturation": 69.79,
         "seed": 42,
-        "trust": 54.74
+        "trust": 54.0
       },
       {
-        "adoption": 95.42,
+        "adoption": 97.5,
         "replication": 2,
-        "saturation": 93.56,
+        "saturation": 69.33,
         "seed": 43,
-        "trust": 54.64
-      },
-      {
-        "adoption": 97.92,
-        "replication": 3,
-        "saturation": 94.6,
-        "seed": 44,
-        "trust": 54.14
+        "trust": 54.22
       },
       {
         "adoption": 96.25,
-        "replication": 4,
-        "saturation": 95.14,
-        "seed": 45,
-        "trust": 54.55
+        "replication": 3,
+        "saturation": 68.53,
+        "seed": 44,
+        "trust": 54.84
       },
       {
-        "adoption": 97.08,
+        "adoption": 98.33,
+        "replication": 4,
+        "saturation": 69.34,
+        "seed": 45,
+        "trust": 54.35
+      },
+      {
+        "adoption": 98.75,
         "replication": 5,
-        "saturation": 94.73,
+        "saturation": 69.54,
         "seed": 46,
-        "trust": 54.17
+        "trust": 54.31
       }
     ],
     "seed": 42,
     "steps": 12,
     "timeline": [
       {
-        "adoption": 38.1,
+        "adoption": 36.2,
         "exposures": 0.61,
         "fatigue": 0.7,
-        "informed": 58.8,
+        "informed": 59.2,
         "step": 1,
         "trust": 57.9
       },
       {
-        "adoption": 61.0,
+        "adoption": 59.2,
         "exposures": 1.24,
         "fatigue": 1.5,
-        "informed": 84.8,
+        "informed": 83.1,
         "step": 2,
         "trust": 58.5
       },
       {
-        "adoption": 74.0,
-        "exposures": 1.86,
+        "adoption": 74.2,
+        "exposures": 1.87,
         "fatigue": 2.2,
-        "informed": 92.1,
+        "informed": 91.3,
         "step": 3,
         "trust": 59.0
       },
       {
-        "adoption": 82.7,
-        "exposures": 2.46,
-        "fatigue": 4.1,
-        "informed": 94.9,
+        "adoption": 84.2,
+        "exposures": 2.5,
+        "fatigue": 4.3,
+        "informed": 96.3,
         "step": 4,
-        "trust": 59.4
+        "trust": 59.5
       },
       {
-        "adoption": 88.1,
-        "exposures": 3.08,
-        "fatigue": 8.0,
-        "informed": 96.3,
+        "adoption": 89.8,
+        "exposures": 3.14,
+        "fatigue": 8.6,
+        "informed": 97.5,
         "step": 5,
         "trust": 59.8
       },
       {
-        "adoption": 91.8,
-        "exposures": 3.73,
-        "fatigue": 14.6,
-        "informed": 97.0,
+        "adoption": 92.3,
+        "exposures": 3.74,
+        "fatigue": 15.3,
+        "informed": 97.8,
         "step": 6,
         "trust": 59.9
       },
       {
-        "adoption": 93.8,
+        "adoption": 94.8,
         "exposures": 4.35,
-        "fatigue": 24.2,
-        "informed": 97.2,
+        "fatigue": 24.6,
+        "informed": 98.0,
         "step": 7,
-        "trust": 59.8
+        "trust": 59.7
       },
       {
-        "adoption": 95.0,
-        "exposures": 4.97,
-        "fatigue": 36.2,
-        "informed": 97.2,
+        "adoption": 95.7,
+        "exposures": 4.98,
+        "fatigue": 36.6,
+        "informed": 98.0,
         "step": 8,
-        "trust": 59.3
-      },
-      {
-        "adoption": 95.9,
-        "exposures": 5.58,
-        "fatigue": 48.9,
-        "informed": 97.2,
-        "step": 9,
-        "trust": 58.5
-      },
-      {
-        "adoption": 96.6,
-        "exposures": 6.21,
-        "fatigue": 61.6,
-        "informed": 97.2,
-        "step": 10,
-        "trust": 57.4
-      },
-      {
-        "adoption": 96.8,
-        "exposures": 6.82,
-        "fatigue": 72.1,
-        "informed": 97.2,
-        "step": 11,
-        "trust": 56.0
+        "trust": 59.2
       },
       {
         "adoption": 96.9,
-        "exposures": 7.44,
-        "fatigue": 81.3,
-        "informed": 97.2,
+        "exposures": 5.59,
+        "fatigue": 49.0,
+        "informed": 98.1,
+        "step": 9,
+        "trust": 58.4
+      },
+      {
+        "adoption": 97.2,
+        "exposures": 6.2,
+        "fatigue": 61.1,
+        "informed": 98.2,
+        "step": 10,
+        "trust": 57.3
+      },
+      {
+        "adoption": 97.5,
+        "exposures": 6.82,
+        "fatigue": 72.3,
+        "informed": 98.2,
+        "step": 11,
+        "trust": 55.9
+      },
+      {
+        "adoption": 97.7,
+        "exposures": 7.47,
+        "fatigue": 81.0,
+        "informed": 98.2,
         "step": 12,
-        "trust": 54.4
+        "trust": 54.3
       }
     ]
   },
@@ -526,5 +578,5 @@
       }
     ]
   },
-  "version": "0.3.0"
+  "version": "0.4.0"
 }
