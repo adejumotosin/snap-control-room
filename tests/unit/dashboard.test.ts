@@ -13,6 +13,15 @@ describe("generated dashboard data", () => {
     for (const item of personas.items) expect(item.cohortSize).toBeGreaterThanOrEqual(personas.minimumCohort);
   });
 
+  it("reports message variants consistently", () => {
+    const { architect, simulation, governance } = dashboardData;
+    expect(simulation.messageMix.map((item) => item.id)).toEqual(architect.messages.map((item) => item.id));
+    const total = simulation.messageMix.reduce((sum, item) => sum + item.share, 0);
+    expect(total).toBeGreaterThan(99.5);
+    expect(total).toBeLessThan(100.5);
+    expect(governance.saturation.availableMessages).toBe(architect.messages.length);
+  });
+
   it("never authorises real deployment", () => {
     expect(dashboardData.governance.realDeploymentAuthorised).toBe(false);
   });

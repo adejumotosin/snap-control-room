@@ -80,6 +80,8 @@ export type DashboardData = {
     objective: string;
     hypothesis: string;
     intervention: { name: string; reach: number; clarity: number; dosage: number };
+    messages: Array<{ id: string; name: string; summary: string; share: number }>;
+    messageRotation: "round_robin" | "weighted";
     guardrails: string[];
     recommendations: string[];
     simulationAuthorised: boolean;
@@ -105,6 +107,8 @@ export type DashboardData = {
     meanInformed: number;
     meanTrust: number;
     groupGap: number;
+    messageRotation: "round_robin" | "weighted";
+    messageMix: Array<{ id: string; name: string; share: number }>;
     timeline: Array<{
       step: number;
       adoption: number;
@@ -133,6 +137,8 @@ export type DashboardData = {
     status: GovernanceStatus;
     thresholdsPassed: boolean;
     realDeploymentAuthorised: false;
+    failedChecks: string[];
+    recommendedAction: string;
     humanApprovalStatus: string;
     checks: GateCheck[];
     saturation: {
@@ -145,6 +151,7 @@ export type DashboardData = {
       maxScore: number;
       recommendedAction: string;
       recommendedExposures: number;
+      availableMessages: number;
       components: {
         meanExposures: number;
         frequencyPressure: number;
@@ -197,6 +204,7 @@ export function formatCheckValue(check: GateCheck): string {
     return `${(check.value * 100).toFixed(2)}% / ${(check.limit * 100).toFixed(0)}% max`;
   }
   if (check.rule === "at_least") return `${check.value} / ${check.limit} min`;
+  if (check.id === "mean_exposures") return `${check.value.toFixed(2)} / ${check.limit} max`;
   return `${check.value} / ${check.limit} max`;
 }
 

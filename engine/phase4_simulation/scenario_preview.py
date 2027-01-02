@@ -12,6 +12,7 @@ from typing import Any
 
 from phase3_architect.executive_agents.risk_agent import RiskAgent
 from phase4_simulation.mesa_simulation.run_sim import run_simulation
+from phase6_governance.gate import gate_checks
 from phase6_governance.monitoring.saturation_index import aggregate_saturation
 
 
@@ -49,12 +50,18 @@ def preview_scenario(
         threshold=float(governance["maximum_saturation_score"]),
     )
     risk = RiskAgent().review({"intervention": override, "guardrails": ["supplied"]})
-    saturation_ok = saturation["score"] < float(governance["maximum_saturation_score"])
-    gap_ok = result["maximum_group_outcome_gap"] <= float(governance["maximum_group_outcome_gap"])
-    risk_ok = risk["decision"] != "revise"
-    if not risk_ok:
+    mean_exposures = float(saturation["components"]["mean_exposures"])
+    checks = gate_checks(
+        saturation_score=saturation["score"],
+        group_gap=result["maximum_group_outcome_gap"],
+        mean_exposures=mean_exposures,
+        smallest_cohort=None,
+        config=config,
+        include_cohort=False,
+    )
+    if risk["decision"] == "revise":
         status = "blocked_by_risk_review"
-    elif saturation_ok and gap_ok:
+    elif all(check["passed"] for check in checks):
         status = "pending_human_approval"
     else:
         status = "blocked_pending_revision"
@@ -72,6 +79,8 @@ def preview_scenario(
         "saturation_score": saturation["score"],
         "saturation_range": [saturation["min_score"], saturation["max_score"]],
         "maximum_group_outcome_gap": round(100 * result["maximum_group_outcome_gap"], 2),
+        "mean_exposures": round(mean_exposures, 2),
+        "failed_checks": [check["id"] for check in checks if not check["passed"]],
         "risk_review": {"decision": risk["decision"], "risks": risk["risks"]},
         "governance_status": status,
         "real_deployment_authorised": False,

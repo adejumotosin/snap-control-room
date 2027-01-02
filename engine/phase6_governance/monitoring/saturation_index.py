@@ -9,11 +9,63 @@ from typing import Any
 from tools.utils import clamp, read_jsonl, write_json
 
 
+def _agent_concentration(counts: dict[str, int], available_messages: int) -> float:
+    """Normalised concentration of one agent's repeated exposures.
+
+    0 means the agent's exposures were spread as evenly as the number of
+    variants allows (e.g. 3-3-2 over 8 exposures and 3 variants); 1 means every
+    exposure was the same message.
+    """
+    total = sum(counts.values())
+    slots = min(total, max(1, available_messages))
+    if slots <= 1:
+        return 1.0
+    hhi = sum((count / total) ** 2 for count in counts.values())
+    even, remainder = divmod(total, slots)
+    minimum = (remainder * (even + 1) ** 2 + (slots - remainder) * even**2) / total**2
+    return clamp((hhi - minimum) / (1 - minimum))
+
+
+def message_concentration(
+    agent_states: list[dict[str, Any]],
+    *,
+    available_messages: int | None = None,
+    message_ids: list[str] | None = None,
+) -> float:
+    """Exposure-weighted mean of per-agent concentration across repeat-exposed agents.
+
+    Only agents with two or more exposures count: a single exposure cannot wear
+    a message out. States without ``message_exposures`` (older outputs) are
+    treated as single-message, which reproduces the previous fixed value of 1.
+    """
+    if message_ids:
+        # Backwards-compatible path: one pooled list of message ids.
+        counts = Counter(message_ids)
+        total = sum(counts.values())
+        if len(counts) <= 1:
+            return 1.0
+        raw_hhi = sum((count / total) ** 2 for count in counts.values())
+        minimum_hhi = 1 / len(counts)
+        return clamp((raw_hhi - minimum_hhi) / (1 - minimum_hhi))
+    weighted = 0.0
+    weight = 0
+    for state in agent_states:
+        exposures = int(state.get("exposures", 0))
+        if exposures < 2:
+            continue
+        counts = state.get("message_exposures") or {"default": exposures}
+        variants = available_messages if available_messages is not None else len(counts)
+        weighted += exposures * _agent_concentration(counts, variants)
+        weight += exposures
+    return weighted / weight if weight else 0.0
+
+
 def calculate_saturation_index(
     agent_states: list[dict[str, Any]],
     *,
     message_ids: list[str] | None = None,
     recommended_exposures: int = 4,
+    available_messages: int | None = None,
 ) -> dict[str, Any]:
     if recommended_exposures <= 0:
         raise ValueError("recommended_exposures must be positive")
@@ -22,22 +74,19 @@ def calculate_saturation_index(
     mean_exposures = sum(float(row.get("exposures", 0)) for row in agent_states) / len(agent_states)
     mean_fatigue = sum(float(row.get("fatigue", 0)) for row in agent_states) / len(agent_states)
     frequency_pressure = clamp(mean_exposures / recommended_exposures)
+    concentration = message_concentration(
+        agent_states, available_messages=available_messages, message_ids=message_ids
+    )
 
-    if message_ids:
-        counts = Counter(message_ids)
-        total = sum(counts.values())
-        raw_hhi = sum((count / total) ** 2 for count in counts.values())
-        minimum_hhi = 1 / len(counts)
-        concentration = 0.0 if len(counts) == 1 else (raw_hhi - minimum_hhi) / (1 - minimum_hhi)
-    else:
-        concentration = 1.0
-
-    score = round(100 * (0.45 * frequency_pressure + 0.30 * clamp(mean_fatigue) + 0.25 * clamp(concentration)), 2)
+    score = round(
+        100 * (0.45 * frequency_pressure + 0.30 * clamp(mean_fatigue) + 0.25 * clamp(concentration)), 2
+    )
     level = _level(score)
     return {
         "score": score,
         "level": level,
         "agents": len(agent_states),
+        "available_messages": available_messages,
         "components": {
             "mean_exposures": round(mean_exposures, 4),
             "frequency_pressure": round(frequency_pressure, 4),
