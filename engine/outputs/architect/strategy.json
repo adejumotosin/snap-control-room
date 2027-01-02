@@ -40,6 +40,66 @@
         "employment": 0.55
       },
       "dosage": 0.45,
+      "message_rotation": "round_robin",
+      "messages": [
+        {
+          "concern_weights": {
+            "access": 0.5,
+            "affordability": 0.15,
+            "employment": 0.35
+          },
+          "id": "eligibility",
+          "name": "Who can apply and how",
+          "share": 1,
+          "summary": "Publishes the selection criteria and every application channel.",
+          "value_weights": {
+            "authority": 0.05,
+            "care": 0.2,
+            "fairness": 0.5,
+            "liberty": 0.15,
+            "loyalty": 0.05,
+            "sanctity": 0.05
+          }
+        },
+        {
+          "concern_weights": {
+            "access": 0.1,
+            "affordability": 0.15,
+            "employment": 0.75
+          },
+          "id": "outcomes",
+          "name": "Where the programme leads",
+          "share": 1,
+          "summary": "Explains placements with local employers, without promising a job.",
+          "value_weights": {
+            "authority": 0.05,
+            "care": 0.2,
+            "fairness": 0.3,
+            "liberty": 0.25,
+            "loyalty": 0.15,
+            "sanctity": 0.05
+          }
+        },
+        {
+          "concern_weights": {
+            "access": 0.4,
+            "affordability": 0.35,
+            "employment": 0.25
+          },
+          "id": "support",
+          "name": "Practical support during training",
+          "share": 1,
+          "summary": "Covers transport support, accessible registration and help while training.",
+          "value_weights": {
+            "authority": 0.05,
+            "care": 0.45,
+            "fairness": 0.25,
+            "liberty": 0.1,
+            "loyalty": 0.1,
+            "sanctity": 0.05
+          }
+        }
+      ],
       "name": "Transparent community information campaign",
       "reach": 0.62,
       "topic": "employment",

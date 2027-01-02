@@ -24,6 +24,7 @@ class SimulationAgent:
     fatigue: float = 0.0
     adopted: bool = False
     informed: bool = False
+    message_exposures: dict[str, int] = field(default_factory=dict)
     history: list[dict[str, Any]] = field(default_factory=list)
 
     @classmethod
@@ -47,7 +48,10 @@ class SimulationAgent:
         return sum(max(0.0, float(weight)) * traits.get(key, 0.5) for key, weight in weights.items()) / total
 
     def respond(self, intervention: dict[str, Any], random_value: float, step: int) -> dict[str, Any]:
+        """Respond to one exposure. ``intervention`` is already framed by a message variant."""
         self.exposures += 1
+        message_id = str(intervention.get("message_id", "default"))
+        self.message_exposures[message_id] = self.message_exposures.get(message_id, 0) + 1
         clarity = clamp(float(intervention.get("clarity", 0.5)))
         dosage = clamp(float(intervention.get("dosage", 0.5)))
         value_alignment = self._weighted_alignment(intervention.get("value_weights", {}), self.moral_profile)
@@ -73,6 +77,7 @@ class SimulationAgent:
         self.trust = clamp(self.trust + trust_delta)
         event = {
             "step": step,
+            "message_id": message_id,
             "probability": round(probability, 6),
             "decision": decision,
             "informed": self.informed,
@@ -91,6 +96,7 @@ class SimulationAgent:
             "employment": self.employment,
             "trust": round(self.trust, 6),
             "exposures": self.exposures,
+            "message_exposures": dict(sorted(self.message_exposures.items())),
             "fatigue": round(self.fatigue, 6),
             "adopted": self.adopted,
             "informed": self.informed,

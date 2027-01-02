@@ -105,3 +105,19 @@ test("unknown routes return the 404 page", async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
 });
+
+test("architect lists every message variant from the engine", async ({ page }) => {
+  await page.goto("/architect");
+  const list = page.locator(".message-list li");
+  await expect(list).toHaveCount(dashboard.architect.messages.length);
+  for (const message of dashboard.architect.messages) {
+    await expect(page.getByText(message.name, { exact: true })).toBeVisible();
+  }
+});
+
+test("simulation shows the exposure share of each message", async ({ page }) => {
+  await page.goto("/simulation");
+  for (const message of dashboard.simulation.messageMix) {
+    await expect(page.locator(".message-mix").getByText(message.name)).toBeVisible();
+  }
+});

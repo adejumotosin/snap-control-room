@@ -208,3 +208,40 @@ distributed job execution, a production Kubernetes deployment, live platform
 delivery, causal inference, or evidence that simulations predict real outcomes.
 Those components should be added only after the core contracts and governance
 gates are validated.
+
+
+## Message variants
+
+A scenario can rotate several framings of one campaign. Reach, clarity and
+dosage stay campaign-level; each variant may override `value_weights` and
+`concern_weights` (missing ones are inherited from the intervention).
+
+```yaml
+intervention:
+  reach: 0.62
+  clarity: 0.85
+  dosage: 0.45
+  value_weights: {fairness: 0.35, care: 0.30}
+  concern_weights: {employment: 0.55, access: 0.25}
+  message_rotation: round_robin   # or: weighted (uses share)
+  messages:
+    - id: eligibility
+      name: Who can apply and how
+      concern_weights: {access: 0.5, employment: 0.35}
+    - id: outcomes
+      name: Where the programme leads
+      concern_weights: {employment: 0.75}
+```
+
+Saturation's message-concentration component (25% of the score) measures how
+often each repeatedly exposed agent saw the same variant: 0 for an even
+rotation, 1 when every exposure was the same message.
+
+## Governance gate
+
+A run can be sent for human approval only if every check passes
+(`phase6_governance/gate.py`): saturation below
+`governance.maximum_saturation_score`, mean exposures per agent at most
+`simulation.maximum_recommended_exposures`, group outcome gap at most
+`governance.maximum_group_outcome_gap`, and every persona cohort at least
+`privacy.minimum_persona_cohort`. Real deployment is never authorised by code.

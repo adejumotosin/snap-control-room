@@ -2,194 +2,200 @@
   "groups": {
     "employment": {
       "employed": {
-        "adoption_rate": 0.959459,
+        "adoption_rate": 0.945946,
         "count": 74,
-        "informed_rate": 0.986486,
-        "mean_exposures": 7.378378,
-        "mean_fatigue": 0.804649,
-        "mean_trust": 0.551148
+        "informed_rate": 0.959459,
+        "mean_exposures": 7.513514,
+        "mean_fatigue": 0.795946,
+        "mean_trust": 0.546078
       },
       "self_employed": {
-        "adoption_rate": 0.941176,
+        "adoption_rate": 0.980392,
         "count": 51,
-        "informed_rate": 0.941176,
-        "mean_exposures": 7.705882,
-        "mean_fatigue": 0.826667,
-        "mean_trust": 0.531229
+        "informed_rate": 0.980392,
+        "mean_exposures": 7.431373,
+        "mean_fatigue": 0.798431,
+        "mean_trust": 0.539587
       },
       "student": {
-        "adoption_rate": 0.967742,
+        "adoption_rate": 1.0,
         "count": 31,
-        "informed_rate": 0.967742,
-        "mean_exposures": 6.83871,
-        "mean_fatigue": 0.708774,
-        "mean_trust": 0.557622
+        "informed_rate": 1.0,
+        "mean_exposures": 7.580645,
+        "mean_fatigue": 0.858323,
+        "mean_trust": 0.542558
       },
       "unemployed": {
-        "adoption_rate": 0.952381,
+        "adoption_rate": 0.988095,
         "count": 84,
-        "informed_rate": 0.952381,
-        "mean_exposures": 7.214286,
-        "mean_fatigue": 0.771286,
-        "mean_trust": 0.547292
+        "informed_rate": 0.988095,
+        "mean_exposures": 7.559524,
+        "mean_fatigue": 0.814857,
+        "mean_trust": 0.540188
       }
     },
     "income_group": {
       "low": {
-        "adoption_rate": 0.944056,
+        "adoption_rate": 0.993007,
         "count": 143,
-        "informed_rate": 0.944056,
-        "mean_exposures": 7.34965,
-        "mean_fatigue": 0.785622,
-        "mean_trust": 0.551725
+        "informed_rate": 0.993007,
+        "mean_exposures": 7.496503,
+        "mean_fatigue": 0.818294,
+        "mean_trust": 0.549942
       },
       "middle": {
-        "adoption_rate": 0.969072,
+        "adoption_rate": 0.948454,
         "count": 97,
-        "informed_rate": 0.989691,
-        "mean_exposures": 7.278351,
-        "mean_fatigue": 0.784742,
-        "mean_trust": 0.538554
+        "informed_rate": 0.958763,
+        "mean_exposures": 7.556701,
+        "mean_fatigue": 0.800619,
+        "mean_trust": 0.530744
       }
     },
     "location": {
       "Rural": {
-        "adoption_rate": 0.95,
+        "adoption_rate": 0.98,
         "count": 100,
-        "informed_rate": 0.95,
-        "mean_exposures": 7.28,
-        "mean_fatigue": 0.76704,
-        "mean_trust": 0.54242
+        "informed_rate": 0.98,
+        "mean_exposures": 7.49,
+        "mean_fatigue": 0.81164,
+        "mean_trust": 0.539976
       },
       "Urban": {
-        "adoption_rate": 0.957143,
+        "adoption_rate": 0.971429,
         "count": 140,
-        "informed_rate": 0.971429,
-        "mean_exposures": 7.35,
-        "mean_fatigue": 0.798286,
-        "mean_trust": 0.549246
+        "informed_rate": 0.978571,
+        "mean_exposures": 7.542857,
+        "mean_fatigue": 0.8108,
+        "mean_trust": 0.543759
       }
     }
   },
-  "maximum_group_outcome_gap": 0.027896,
+  "maximum_group_outcome_gap": 0.054054,
+  "message_mix": {
+    "eligibility": 0.332964,
+    "outcomes": 0.334626,
+    "support": 0.33241
+  },
   "minimum_group_size": 10,
   "overall": {
-    "adoption_rate": 0.954167,
+    "adoption_rate": 0.975,
     "count": 240,
-    "informed_rate": 0.9625,
-    "mean_exposures": 7.320833,
-    "mean_fatigue": 0.785267,
-    "mean_trust": 0.546402
+    "informed_rate": 0.979167,
+    "mean_exposures": 7.520833,
+    "mean_fatigue": 0.81115,
+    "mean_trust": 0.542183
   },
   "replication": 2,
   "saturation": {
     "agents": 240,
+    "available_messages": 3,
     "components": {
       "frequency_pressure": 1.0,
-      "mean_exposures": 7.3208,
-      "mean_fatigue": 0.7853,
-      "message_concentration": 1.0
+      "mean_exposures": 7.5208,
+      "mean_fatigue": 0.8111,
+      "message_concentration": 0.0
     },
-    "level": "high",
-    "recommended_action": "Pause exposure and require a human review before resuming.",
-    "score": 93.56
+    "level": "moderate",
+    "recommended_action": "Reduce frequency or increase useful message variety.",
+    "score": 69.33
   },
   "seed": 43,
   "timeline": [
     {
-      "adoption_rate": 0.366667,
-      "informed_rate": 0.583333,
-      "mean_exposures": 0.604167,
-      "mean_fatigue": 0.00725,
-      "mean_trust": 0.578939,
+      "adoption_rate": 0.370833,
+      "informed_rate": 0.608333,
+      "mean_exposures": 0.629167,
+      "mean_fatigue": 0.00755,
+      "mean_trust": 0.579216,
       "step": 1
     },
     {
-      "adoption_rate": 0.608333,
-      "informed_rate": 0.833333,
+      "adoption_rate": 0.583333,
+      "informed_rate": 0.845833,
       "mean_exposures": 1.241667,
       "mean_fatigue": 0.0149,
-      "mean_trust": 0.584549,
+      "mean_trust": 0.584644,
       "step": 2
     },
     {
-      "adoption_rate": 0.716667,
-      "informed_rate": 0.904167,
-      "mean_exposures": 1.85,
-      "mean_fatigue": 0.0222,
-      "mean_trust": 0.589709,
+      "adoption_rate": 0.741667,
+      "informed_rate": 0.920833,
+      "mean_exposures": 1.891667,
+      "mean_fatigue": 0.0227,
+      "mean_trust": 0.590112,
       "step": 3
     },
     {
-      "adoption_rate": 0.804167,
-      "informed_rate": 0.9375,
-      "mean_exposures": 2.4125,
-      "mean_fatigue": 0.038617,
-      "mean_trust": 0.59393,
+      "adoption_rate": 0.85,
+      "informed_rate": 0.9625,
+      "mean_exposures": 2.525,
+      "mean_fatigue": 0.0443,
+      "mean_trust": 0.594708,
       "step": 4
     },
     {
-      "adoption_rate": 0.854167,
-      "informed_rate": 0.945833,
-      "mean_exposures": 3.029167,
-      "mean_fatigue": 0.080683,
-      "mean_trust": 0.597123,
+      "adoption_rate": 0.904167,
+      "informed_rate": 0.970833,
+      "mean_exposures": 3.175,
+      "mean_fatigue": 0.092433,
+      "mean_trust": 0.597762,
       "step": 5
     },
     {
-      "adoption_rate": 0.9,
-      "informed_rate": 0.958333,
-      "mean_exposures": 3.658333,
-      "mean_fatigue": 0.1449,
-      "mean_trust": 0.598593,
+      "adoption_rate": 0.929167,
+      "informed_rate": 0.979167,
+      "mean_exposures": 3.779167,
+      "mean_fatigue": 0.16035,
+      "mean_trust": 0.598614,
       "step": 6
     },
     {
-      "adoption_rate": 0.920833,
-      "informed_rate": 0.9625,
-      "mean_exposures": 4.245833,
-      "mean_fatigue": 0.23195,
-      "mean_trust": 0.597303,
+      "adoption_rate": 0.95,
+      "informed_rate": 0.979167,
+      "mean_exposures": 4.366667,
+      "mean_fatigue": 0.256067,
+      "mean_trust": 0.596435,
       "step": 7
     },
     {
-      "adoption_rate": 0.929167,
-      "informed_rate": 0.9625,
-      "mean_exposures": 4.866667,
-      "mean_fatigue": 0.3497,
-      "mean_trust": 0.592604,
+      "adoption_rate": 0.9625,
+      "informed_rate": 0.979167,
+      "mean_exposures": 5.0125,
+      "mean_fatigue": 0.381417,
+      "mean_trust": 0.590765,
       "step": 8
     },
     {
-      "adoption_rate": 0.933333,
-      "informed_rate": 0.9625,
-      "mean_exposures": 5.445833,
-      "mean_fatigue": 0.4653,
-      "mean_trust": 0.585643,
+      "adoption_rate": 0.970833,
+      "informed_rate": 0.979167,
+      "mean_exposures": 5.6125,
+      "mean_fatigue": 0.495867,
+      "mean_trust": 0.582481,
       "step": 9
     },
     {
-      "adoption_rate": 0.945833,
-      "informed_rate": 0.9625,
-      "mean_exposures": 6.075,
-      "mean_fatigue": 0.583683,
-      "mean_trust": 0.575343,
+      "adoption_rate": 0.975,
+      "informed_rate": 0.979167,
+      "mean_exposures": 6.229167,
+      "mean_fatigue": 0.612617,
+      "mean_trust": 0.572536,
       "step": 10
     },
     {
-      "adoption_rate": 0.95,
-      "informed_rate": 0.9625,
-      "mean_exposures": 6.666667,
-      "mean_fatigue": 0.691783,
-      "mean_trust": 0.562816,
+      "adoption_rate": 0.975,
+      "informed_rate": 0.979167,
+      "mean_exposures": 6.854167,
+      "mean_fatigue": 0.723117,
+      "mean_trust": 0.558665,
       "step": 11
     },
     {
-      "adoption_rate": 0.954167,
-      "informed_rate": 0.9625,
-      "mean_exposures": 7.320833,
-      "mean_fatigue": 0.785267,
-      "mean_trust": 0.546402,
+      "adoption_rate": 0.975,
+      "informed_rate": 0.979167,
+      "mean_exposures": 7.520833,
+      "mean_fatigue": 0.81115,
+      "mean_trust": 0.542183,
       "step": 12
     }
   ]

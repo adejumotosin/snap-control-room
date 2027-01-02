@@ -48,6 +48,34 @@ export function ArchitectView({ architect }: { architect: DashboardData["archite
           </ol>
         </aside>
       </section>
+      <section className="panel message-panel" aria-labelledby="messages-heading">
+        <div className="section-heading compact">
+          <div>
+            <span className="eyebrow">Message variants</span>
+            <h2 id="messages-heading">
+              {architect.messages.length} framing{architect.messages.length === 1 ? "" : "s"} of the same campaign
+            </h2>
+          </div>
+          <span className="status-chip">
+            {architect.messageRotation === "round_robin" ? "Rotated per agent" : "Weighted by share"}
+          </span>
+        </div>
+        <p className="panel-note">
+          Every variant uses the campaign&apos;s reach, clarity and dosage. Each one speaks to a different concern from
+          the evidence, so a person who sees the campaign repeatedly does not see the same message each time.
+        </p>
+        <ol className="message-list">
+          {architect.messages.map((message) => (
+            <li key={message.id}>
+              <code>{message.id}</code>
+              <div>
+                <strong>{message.name}</strong>
+                {message.summary ? <p>{message.summary}</p> : null}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
       <section className="review-grid" aria-label="Reviews">
         {architect.reviews.map((review) => (
           <article className="panel review-card" key={review.reviewer}>

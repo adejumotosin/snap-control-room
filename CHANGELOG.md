@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.4.0
+
+Message variants
+- Scenarios can define `intervention.messages`: up to 12 variants that share
+  the campaign's reach, clarity and dosage but reframe it (`value_weights`,
+  `concern_weights`). `message_rotation` is `round_robin` (default: each
+  agent cycles through the variants) or `weighted` (random by `share`).
+- Saturation's message-concentration term is now measured per agent: how
+  often each repeatedly exposed person saw the same variant, normalised so an
+  even rotation scores 0 and a single message scores 1. Previously it was
+  always 1 (a fixed 25 points).
+- Scenarios without `messages` are unchanged: results match 0.3.0 exactly.
+- The demo scenario has three variants grounded in the Radar evidence
+  (eligibility, outcomes, practical support).
+
+Frequency check
+- The governance gate now also requires mean exposures per agent to be at most
+  `simulation.maximum_recommended_exposures` (4). The saturation score caps
+  frequency pressure at 100%, so without this check a varied campaign at
+  twice the recommended frequency could pass on saturation alone.
+- Gate rules live in one module (`phase6_governance/gate.py`) used by the
+  pipeline, the local preview and (via exported thresholds) the hosted preview.
+- The gate records which checks failed and recommends an action for them.
+
+Effect on the demo
+- Saturation falls from 94.39 to 69.31 (runs 68.5–69.8) now that messages
+  rotate, which would have passed the limit of 70 on its own.
+- The demo stays blocked, now for the real reason: 7.47 exposures per agent
+  against a limit of 4. Reach of 30% brings exposures to 3.55 and passes every
+  check with 91% simulated adoption (98% at the current 62% reach).
+
+Dashboard
+- Architect lists the message variants; Simulation shows each variant's share
+  of exposures; Governance explains the concentration term.
+
 ## 0.3.0
 
 Dashboard credibility

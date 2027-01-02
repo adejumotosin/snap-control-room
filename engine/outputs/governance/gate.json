@@ -4,9 +4,17 @@
       "id": "saturation_score",
       "label": "Saturation score",
       "limit": 70.0,
-      "passed": false,
+      "passed": true,
       "rule": "below",
-      "value": 94.39
+      "value": 69.31
+    },
+    {
+      "id": "mean_exposures",
+      "label": "Mean exposures per agent",
+      "limit": 4.0,
+      "passed": false,
+      "rule": "at_most",
+      "value": 7.47
     },
     {
       "id": "maximum_group_outcome_gap",
@@ -14,7 +22,7 @@
       "limit": 0.25,
       "passed": true,
       "rule": "at_most",
-      "value": 0.054207
+      "value": 0.055663
     },
     {
       "id": "minimum_cohort",
@@ -25,10 +33,14 @@
       "value": 31
     }
   ],
+  "failed_checks": [
+    "mean_exposures"
+  ],
   "human_approval_required": true,
   "human_approval_status": "not_requested",
-  "maximum_group_outcome_gap": 0.054207,
+  "maximum_group_outcome_gap": 0.055663,
   "real_deployment_authorised": false,
+  "recommended_action": "Reduce reach or the number of steps so each person sees the campaign less often.",
   "saturation_aggregation": "mean",
   "status": "blocked_pending_revision",
   "thresholds_passed": false

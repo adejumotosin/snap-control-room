@@ -24,3 +24,26 @@ intervention:
     affordability: 0.20
     access: 0.25
 
+  # Message variants share reach, clarity and dosage; each one reframes the
+  # campaign around a concern raised in the Radar evidence (doc-001..doc-004).
+  # Agents cycle through them, so repeated exposures are not the same message.
+  message_rotation: round_robin
+  messages:
+    - id: eligibility
+      name: Who can apply and how
+      summary: Publishes the selection criteria and every application channel.
+      share: 1
+      value_weights: {fairness: 0.50, care: 0.20, liberty: 0.15, loyalty: 0.05, authority: 0.05, sanctity: 0.05}
+      concern_weights: {employment: 0.35, affordability: 0.15, access: 0.50}
+    - id: outcomes
+      name: Where the programme leads
+      summary: Explains placements with local employers, without promising a job.
+      share: 1
+      value_weights: {fairness: 0.30, care: 0.20, liberty: 0.25, loyalty: 0.15, authority: 0.05, sanctity: 0.05}
+      concern_weights: {employment: 0.75, affordability: 0.15, access: 0.10}
+    - id: support
+      name: Practical support during training
+      summary: Covers transport support, accessible registration and help while training.
+      share: 1
+      value_weights: {fairness: 0.25, care: 0.45, liberty: 0.10, loyalty: 0.10, authority: 0.05, sanctity: 0.05}
+      concern_weights: {employment: 0.25, affordability: 0.35, access: 0.40}
