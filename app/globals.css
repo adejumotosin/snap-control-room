@@ -311,6 +311,8 @@ a { color: var(--cyan); }
 .audit-head { margin: 14px 0 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .audit-trail:focus { outline: none; }
 .message-panel { padding: 22px; }
+.blocked-reason { margin: 0; color: #ffc7c4; font-size: 13px; }
+.result-metrics { grid-template-columns: repeat(2, 1fr); }
 .message-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
 .message-list li { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line-soft); border-radius: 10px; background: #0d1318; padding: 14px; }
 .message-list code { align-self: flex-start; border: 1px solid #30404b; border-radius: 99px; color: var(--cyan); font-size: 11px; padding: 2px 8px; }

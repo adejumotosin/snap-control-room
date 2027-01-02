@@ -9,6 +9,14 @@
       "value": 69.31
     },
     {
+      "id": "mean_exposures",
+      "label": "Mean exposures per agent",
+      "limit": 4.0,
+      "passed": false,
+      "rule": "at_most",
+      "value": 7.47
+    },
+    {
       "id": "maximum_group_outcome_gap",
       "label": "Group outcome gap",
       "limit": 0.25,
@@ -25,11 +33,15 @@
       "value": 31
     }
   ],
+  "failed_checks": [
+    "mean_exposures"
+  ],
   "human_approval_required": true,
   "human_approval_status": "not_requested",
   "maximum_group_outcome_gap": 0.055663,
   "real_deployment_authorised": false,
+  "recommended_action": "Reduce reach or the number of steps so each person sees the campaign less often.",
   "saturation_aggregation": "mean",
-  "status": "pending_human_approval",
-  "thresholds_passed": true
+  "status": "blocked_pending_revision",
+  "thresholds_passed": false
 }

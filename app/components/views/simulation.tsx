@@ -4,6 +4,7 @@ import { useState } from "react";
 import { SNAP_API_BASE } from "../../lib/config";
 import { isBlocked, statusLabel, type DashboardData } from "../../lib/dashboard";
 import {
+  CHECK_LABELS,
   methodLabel,
   previewFromGrid,
   type ScenarioGrid,
@@ -28,6 +29,8 @@ function committedPreview(simulation: Props["simulation"], governance: Props["go
     final_trust: simulation.meanTrust,
     saturation_score: governance.saturation.score,
     maximum_group_outcome_gap: simulation.groupGap,
+    mean_exposures: governance.saturation.components.meanExposures,
+    failed_checks: governance.failedChecks.filter((id) => id !== "minimum_cohort"),
     risk_review: { decision: "proceed_to_simulation", risks: [] },
     governance_status: governance.status,
     real_deployment_authorised: false,
@@ -46,6 +49,7 @@ export function SimulationView({ simulation, governance, grid }: Props) {
   const [note, setNote] = useState<string>("");
   const [isRunning, setIsRunning] = useState(false);
   const threshold = grid.thresholds.maximumSaturation;
+  const exposureLimit = grid.thresholds.maximumMeanExposures;
 
   const runPreview = async () => {
     setIsRunning(true);
@@ -148,6 +152,11 @@ export function SimulationView({ simulation, governance, grid }: Props) {
             </span>
           </div>
           {note ? <p className="method-note">{note}</p> : null}
+          {result.risk_review.decision !== "revise" && result.failed_checks.length > 0 ? (
+            <p className="blocked-reason">
+              Blocked because of {result.failed_checks.map((id) => CHECK_LABELS[id] ?? id).join(" and ")}.
+            </p>
+          ) : null}
           {result.risk_review.risks.length > 0 ? (
             <ul className="risk-list" aria-label="Risk review findings">
               {result.risk_review.risks.map((risk) => (
@@ -173,12 +182,22 @@ export function SimulationView({ simulation, governance, grid }: Props) {
               <strong>{result.saturation_score}</strong>
               <i aria-hidden="true" style={{ width: `${result.saturation_score}%` }} />
             </div>
+            <div className={result.mean_exposures > exposureLimit ? "danger-metric" : ""}>
+              <span>Exposures per person</span>
+              <strong>{result.mean_exposures.toFixed(1)}</strong>
+              <i
+                aria-hidden="true"
+                style={{ width: `${Math.min(100, (result.mean_exposures / (exposureLimit * 2)) * 100)}%` }}
+              />
+            </div>
           </div>
           <div className="threshold-line">
             <span>
               Informed {result.informed_rate}% · group gap {result.maximum_group_outcome_gap}%
             </span>
-            <strong>Safe saturation &lt; {threshold}</strong>
+            <strong>
+              Limits: saturation &lt; {threshold} · exposures ≤ {exposureLimit}
+            </strong>
           </div>
         </article>
       </section>

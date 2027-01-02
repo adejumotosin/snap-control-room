@@ -236,3 +236,12 @@ intervention:
 Saturation's message-concentration component (25% of the score) measures how
 often each repeatedly exposed agent saw the same variant: 0 for an even
 rotation, 1 when every exposure was the same message.
+
+## Governance gate
+
+A run can be sent for human approval only if every check passes
+(`phase6_governance/gate.py`): saturation below
+`governance.maximum_saturation_score`, mean exposures per agent at most
+`simulation.maximum_recommended_exposures`, group outcome gap at most
+`governance.maximum_group_outcome_gap`, and every persona cohort at least
+`privacy.minimum_persona_cohort`. Real deployment is never authorised by code.

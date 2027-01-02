@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import grid from "../../app/generated/scenario-grid.json";
 import {
+  failedChecks,
   governanceStatus,
   interpolate,
   isScenarioInputs,
@@ -67,14 +68,37 @@ describe("risk review and status", () => {
 
   it("blocks on risk before looking at saturation", () => {
     const risk = reviewRisk(scenarioGrid, { reach: 0.1, clarity: 0.9, dosage: 0.9 });
-    expect(governanceStatus(scenarioGrid, 10, 0, risk)).toBe("blocked_by_risk_review");
+    expect(governanceStatus(scenarioGrid, { saturation: 10, groupGap: 0, exposures: 1 }, risk)).toBe(
+      "blocked_by_risk_review",
+    );
   });
 
   it("uses the exported governance thresholds", () => {
     const ok = reviewRisk(scenarioGrid, { reach: 0.2, clarity: 0.9, dosage: 0.2 });
     const limit = scenarioGrid.thresholds.maximumSaturation;
-    expect(governanceStatus(scenarioGrid, limit - 0.01, 0, ok)).toBe("pending_human_approval");
-    expect(governanceStatus(scenarioGrid, limit, 0, ok)).toBe("blocked_pending_revision");
+    const exposures = scenarioGrid.thresholds.maximumMeanExposures;
+    expect(governanceStatus(scenarioGrid, { saturation: limit - 0.01, groupGap: 0, exposures }, ok)).toBe(
+      "pending_human_approval",
+    );
+    expect(governanceStatus(scenarioGrid, { saturation: limit, groupGap: 0, exposures }, ok)).toBe(
+      "blocked_pending_revision",
+    );
+  });
+
+  it("blocks on too many exposures even when saturation passes", () => {
+    const ok = reviewRisk(scenarioGrid, { reach: 0.2, clarity: 0.9, dosage: 0.2 });
+    const limit = scenarioGrid.thresholds.maximumMeanExposures;
+    const gate = { saturation: 50, groupGap: 0, exposures: limit + 0.01 };
+    expect(failedChecks(scenarioGrid, gate)).toEqual(["mean_exposures"]);
+    expect(governanceStatus(scenarioGrid, gate, ok)).toBe("blocked_pending_revision");
+  });
+
+  it("reports interpolated exposures that rise with reach", () => {
+    const low = previewFromGrid(scenarioGrid, { reach: 0.3, clarity: 0.85, dosage: 0.45 });
+    const high = previewFromGrid(scenarioGrid, { reach: 0.62, clarity: 0.85, dosage: 0.45 });
+    expect(high.mean_exposures).toBeGreaterThan(low.mean_exposures);
+    expect(high.failed_checks).toContain("mean_exposures");
+    expect(low.governance_status).toBe("pending_human_approval");
   });
 
   it("labels hosted previews as interpolated and never authorises deployment", () => {

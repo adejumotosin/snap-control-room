@@ -15,7 +15,7 @@ export function GovernanceView({ governance, run }: { governance: DashboardData[
     {
       label: "Frequency pressure",
       value: saturation.components.frequencyPressure,
-      note: `${saturation.components.meanExposures.toFixed(1)} mean exposures vs ${saturation.recommendedExposures} recommended · weight 45%`,
+      note: `${saturation.components.meanExposures.toFixed(1)} mean exposures vs ${saturation.recommendedExposures} recommended; capped at 100%, so the gate also checks exposures directly · weight 45%`,
     },
     { label: "Mean fatigue", value: saturation.components.meanFatigue, note: "Accumulated agent fatigue · weight 30%" },
     {
@@ -46,11 +46,12 @@ export function GovernanceView({ governance, run }: { governance: DashboardData[
         </div>
         <div className="governance-copy">
           <span className="eyebrow">Decision</span>
-          <h2>{blocked ? "Pause exposure and revise the intervention." : "Thresholds passed; human review required."}</h2>
+          <h2>{blocked ? governance.recommendedAction : "Thresholds passed; human review required."}</h2>
           <p>
-            Score is the {saturation.aggregation} of {saturation.replicationScores.length} replications (range{" "}
-            {saturation.minScore}–{saturation.maxScore}). Real deployment remains unauthorised regardless of simulated
-            adoption.
+            Saturation is the {saturation.aggregation} of {saturation.replicationScores.length} replications (range{" "}
+            {saturation.minScore}–{saturation.maxScore}). Each person saw the campaign{" "}
+            {saturation.components.meanExposures.toFixed(1)} times on average against a limit of{" "}
+            {saturation.recommendedExposures}. Real deployment remains unauthorised regardless of simulated adoption.
           </p>
         </div>
         <div className="governance-seal">

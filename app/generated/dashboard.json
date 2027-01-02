@@ -89,6 +89,14 @@
         "value": 69.31
       },
       {
+        "id": "mean_exposures",
+        "label": "Mean exposures per agent",
+        "limit": 4.0,
+        "passed": false,
+        "rule": "at_most",
+        "value": 7.47
+      },
+      {
         "id": "maximum_group_outcome_gap",
         "label": "Group outcome gap",
         "limit": 0.25,
@@ -105,8 +113,12 @@
         "value": 31
       }
     ],
+    "failedChecks": [
+      "mean_exposures"
+    ],
     "humanApprovalStatus": "not_requested",
     "realDeploymentAuthorised": false,
+    "recommendedAction": "Reduce reach or the number of steps so each person sees the campaign less often.",
     "saturation": {
       "aggregation": "mean",
       "availableMessages": 3,
@@ -131,8 +143,8 @@
       "score": 69.31,
       "threshold": 70.0
     },
-    "status": "pending_human_approval",
-    "thresholdsPassed": true
+    "status": "blocked_pending_revision",
+    "thresholdsPassed": false
   },
   "personas": {
     "cohortFields": [
@@ -257,22 +269,22 @@
   "run": {
     "audit": {
       "events": 1,
-      "headHash": "dbaaf8265b2bbf56530218cf0d10cbe76042b8067462940cfff014b8cbd04094",
+      "headHash": "67c97c1eed65b596f166bdd13e167a6a90b25d0b7e4ec787f5473033c175aeb6",
       "latest": [
         {
           "eventType": "demo_pipeline_completed",
-          "hash": "dbaaf8265b2b",
+          "hash": "67c97c1eed65",
           "inputs": 5,
           "outputs": 4,
-          "status": "pending_human_approval",
-          "timestamp": "2027-01-01T23:51:36.677121+00:00"
+          "status": "blocked_pending_revision",
+          "timestamp": "2027-01-02T00:02:39.082101+00:00"
         }
       ],
       "valid": true
     },
-    "durationSeconds": 0.116,
-    "generatedAt": "2027-01-01T23:51:36.677121+00:00",
-    "runId": "audit_52e731c1c1299bb7"
+    "durationSeconds": 0.113,
+    "generatedAt": "2027-01-02T00:02:39.082101+00:00",
+    "runId": "audit_8a1889997bdc3d87"
   },
   "schemaVersion": 1,
   "simulation": {

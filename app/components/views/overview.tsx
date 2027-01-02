@@ -79,7 +79,7 @@ export function OverviewView({ data }: { data: DashboardData }) {
             </span>
             <div>
               <strong>{blocked ? "Deployment blocked" : statusLabel(governance.status)}</strong>
-              <p>{saturation.recommendedAction}</p>
+              <p>{governance.recommendedAction}</p>
             </div>
           </div>
         </aside>

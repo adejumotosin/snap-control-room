@@ -266,6 +266,8 @@ def _governance(outputs: Path, config: dict[str, Any]) -> dict[str, Any]:
         "status": gate["status"],
         "thresholdsPassed": gate["thresholds_passed"],
         "realDeploymentAuthorised": gate["real_deployment_authorised"],
+        "failedChecks": gate.get("failed_checks", []),
+        "recommendedAction": gate.get("recommended_action", saturation["recommended_action"]),
         "humanApprovalStatus": gate["human_approval_status"],
         "checks": gate["checks"],
         "saturation": {
@@ -353,6 +355,7 @@ def grid_point(outputs: Path, config: dict[str, Any], reach: float, clarity: flo
         "trust": preview["final_trust"],
         "saturation": preview["saturation_score"],
         "groupGap": preview["maximum_group_outcome_gap"],
+        "exposures": preview["mean_exposures"],
     }
 
 
@@ -363,6 +366,7 @@ def build_scenario_grid(outputs: Path, config: dict[str, Any]) -> dict[str, Any]
         "trust": [],
         "saturation": [],
         "groupGap": [],
+        "exposures": [],
     }
     for reach, clarity, dosage in grid_points():
         point = grid_point(outputs, config, reach, clarity, dosage)
@@ -385,6 +389,7 @@ def build_scenario_grid(outputs: Path, config: dict[str, Any]) -> dict[str, Any]
         "thresholds": {
             "maximumSaturation": float(governance["maximum_saturation_score"]),
             "maximumGroupGap": _percent(governance["maximum_group_outcome_gap"]),
+            "maximumMeanExposures": float(config["simulation"]["maximum_recommended_exposures"]),
         },
         "riskRules": {
             "maximumReach": RISK_RULES["maximum_reach"],

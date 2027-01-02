@@ -137,6 +137,8 @@ export type DashboardData = {
     status: GovernanceStatus;
     thresholdsPassed: boolean;
     realDeploymentAuthorised: false;
+    failedChecks: string[];
+    recommendedAction: string;
     humanApprovalStatus: string;
     checks: GateCheck[];
     saturation: {
@@ -202,6 +204,7 @@ export function formatCheckValue(check: GateCheck): string {
     return `${(check.value * 100).toFixed(2)}% / ${(check.limit * 100).toFixed(0)}% max`;
   }
   if (check.rule === "at_least") return `${check.value} / ${check.limit} min`;
+  if (check.id === "mean_exposures") return `${check.value.toFixed(2)} / ${check.limit} max`;
   return `${check.value} / ${check.limit} max`;
 }
 
